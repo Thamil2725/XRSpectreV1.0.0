@@ -180,6 +180,72 @@ function prepareCode(code, question, language) {
   return code + '\n' + wrapper;
 }
 
+function coerceScalar(raw, type) {
+  switch (type) {
+    case 'int':
+    case 'long':
+    case 'double':
+      return Number(raw);
+    case 'boolean':
+      return raw === 'true';
+    case 'String': {
+      const trimmed = raw.trim();
+      if (trimmed.startsWith('"')) {
+        try { return JSON.parse(trimmed); } catch { /* keep raw */ }
+      }
+      return raw;
+    }
+    case 'char':
+      return raw.trim().charAt(0);
+    default:
+      return raw;
+  }
+}
+
+// Function-question wrappers expect stdin as a JSON array of arguments.
+// Test cases authored through the current form already store that JSON;
+// legacy pool questions store plain lines (one value per parameter, or a
+// single space-separated line). Normalize legacy inputs to the JSON form
+// so every executor receives what the wrapper can parse.
+function prepareTestCases(question, testCases) {
+  const params = question.functionSignature?.params;
+  if (!question.functionSignature?.name || !params?.length) return testCases;
+  return testCases.map((tc) => {
+    const raw = tc.input ?? '';
+    try {
+      if (Array.isArray(JSON.parse(raw))) return tc; // already canonical
+    } catch { /* legacy format — convert below */ }
+
+    const lines = raw.split('\n');
+    let values;
+    if (lines.length === params.length) {
+      values = lines;
+    } else {
+      const tokens = raw.trim().split(/[\s,]+/).filter(Boolean);
+      values = [];
+      let ti = 0;
+      params.forEach((p, i) => {
+        if (p.type?.endsWith('[]') && i === params.length - 1) {
+          values.push(tokens.slice(ti).join(' '));
+          ti = tokens.length;
+        } else {
+          values.push(tokens[ti] ?? '');
+          ti += 1;
+        }
+      });
+    }
+    const parsed = params.map((p, i) => {
+      const v = (values[i] ?? '').trim();
+      if (v === '') return null;
+      if (p.type?.endsWith('[]')) {
+        return v.split(/[\s,]+/).filter(Boolean).map((item) => coerceScalar(item, p.type.slice(0, -2)));
+      }
+      return coerceScalar(v, p.type);
+    });
+    return { ...tc, input: JSON.stringify(parsed) };
+  });
+}
+
 function scoreResults(results, points) {
   const passedCount = results.filter((r) => r.passed).length;
   const totalCount = results.length;
@@ -523,7 +589,7 @@ export const runCode = asyncHandler(async (req, res) => {
   const results = await executionService.runAgainstTestCases({
     languageId: data.language,
     code: preparedCode,
-    testCases: question.testCases,
+    testCases: prepareTestCases(question, question.testCases),
     timeLimitSecs,
     memoryLimitMB,
   });
@@ -573,7 +639,7 @@ export const submitQuestion = asyncHandler(async (req, res) => {
   const results = await executionService.runAgainstTestCases({
     languageId: data.language,
     code: prepareCode(data.code, question, data.language),
-    testCases: question.testCases,
+    testCases: prepareTestCases(question, question.testCases),
     timeLimitSecs: question.timeLimitSecs ?? 5,
     memoryLimitMB: question.memoryLimitMB ?? 256,
   });
@@ -729,7 +795,7 @@ export const autoSubmit = asyncHandler(async (req, res) => {
         const results = await executionService.runAgainstTestCases({
           languageId: ans.language,
           code: prepareCode(ans.code, question, ans.language),
-          testCases: question.testCases,
+          testCases: prepareTestCases(question, question.testCases),
           timeLimitSecs: question.timeLimitSecs ?? 5,
           memoryLimitMB: question.memoryLimitMB ?? 256,
         });

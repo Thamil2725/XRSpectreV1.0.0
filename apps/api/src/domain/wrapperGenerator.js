@@ -173,25 +173,31 @@ export function generateWrapper(functionSignature, language) {
   if (!functionSignature?.name) return '';
   const { name, returnType = 'void', params = [] } = functionSignature;
 
+  // Void functions print their own output; the wrapper must not append a
+  // result value after it (that corrupted stdout with a trailing "null").
   if (language === 'javascript') {
+    const callLines = returnType === 'void'
+      ? `  ${name}(...__args);`
+      : `  const __result = ${name}(...__args);\n  process.stdout.write(JSON.stringify(__result));`;
     return `
 const __stdin = require('fs').readFileSync(0, 'utf-8').trim();
 if (__stdin) {
   const __args = JSON.parse(__stdin);
-  const __result = ${name}(...__args);
-  process.stdout.write(JSON.stringify(__result));
+${callLines}
 }
 `.trimStart();
   }
 
   if (language === 'python') {
+    const callLines = returnType === 'void'
+      ? `    ${name}(*__args)`
+      : `    __result = ${name}(*__args)\n    print(json.dumps(__result))`;
     return `
 import json, sys
 __stdin = sys.stdin.read().strip()
 if __stdin:
     __args = json.loads(__stdin)
-    __result = ${name}(*__args)
-    print(json.dumps(__result))
+${callLines}
 `.trimStart();
   }
 
@@ -221,7 +227,7 @@ function cppWrapper(name, returnType, params) {
 
   let callLine;
   if (returnType === 'void') {
-    callLine = `  ${name}(${argList});\n  cout << "null" << endl;`;
+    callLine = `  ${name}(${argList});`;
   } else {
     const retType = TYPE_INFO[returnType]?.cpp || 'auto';
     callLine = `  ${retType} result = ${name}(${argList});\n  cout << toJson(result) << endl;`;
@@ -241,7 +247,7 @@ function javaWrapper(name, returnType, params) {
 
   let callLine;
   if (returnType === 'void') {
-    callLine = `    new Solution().${name}(${argList});\n    System.out.println("null");`;
+    callLine = `    new Solution().${name}(${argList});`;
   } else {
     const retType = TYPE_INFO[returnType]?.java || 'Object';
     callLine = `    ${retType} result = new Solution().${name}(${argList});\n    System.out.println(toJson(result));`;
@@ -268,7 +274,7 @@ function cWrapper(name, returnType, params) {
 
   let callLine;
   if (returnType === 'void') {
-    callLine = `  ${name}(${argList});\n  printJsonNull();`;
+    callLine = `  ${name}(${argList});`;
   } else {
     const retType = C_TYPE_INFO[returnType] || 'int';
     const printFn = C_PRINT_FN[returnType] || 'printJsonInt';
