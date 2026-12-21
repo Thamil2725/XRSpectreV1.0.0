@@ -30,6 +30,23 @@ function getClientIp(req) {
   return req.ip || req.socket?.remoteAddress || 'unknown';
 }
 
+// Canonical key for the IP comparison: strips zone ids and IPv4-mapped
+// prefixes, and for IPv6 compares only the first 64 bits — privacy
+// extensions rotate the interface identifier within the same /64 network
+// (and dual-stack clients flip between IPv4/IPv6), which must not look
+// like a network change.
+function ipLockKey(ip) {
+  if (!ip || ip === 'unknown') return 'unknown';
+  let v = String(ip).trim().toLowerCase().split('%')[0];
+  if (v.startsWith('::ffff:')) v = v.slice(7);
+  if (!v.includes(':')) return v;
+  const halves = v.split('::');
+  const left = halves[0] ? halves[0].split(':').filter(Boolean) : [];
+  const right = halves.length > 1 && halves[1] ? halves[1].split(':').filter(Boolean) : [];
+  const groups = [...left, ...Array(8 - left.length - right.length).fill('0'), ...right];
+  return groups.slice(0, 4).join(':');
+}
+
 function getFingerprint(req) {
   const fp = req.headers['x-browser-fingerprint'];
   return typeof fp === 'string' && fp.length <= 128 ? fp : null;
@@ -39,7 +56,7 @@ function assertFingerprintMatch(req, attempt) {
   if (attempt.browserFingerprint && getFingerprint(req) !== attempt.browserFingerprint) {
     throw new HttpError(403, 'This test must be taken from the same browser where it was started. If you believe this is an error, contact your instructor.');
   }
-  if (config.enforceAttemptIpLock && attempt.ipAddress && getClientIp(req) !== attempt.ipAddress) {
+  if (config.enforceAttemptIpLock && attempt.ipAddress && ipLockKey(getClientIp(req)) !== ipLockKey(attempt.ipAddress)) {
     throw new HttpError(403, 'This test must be taken from the same network where it was started. If you believe this is an error, contact your instructor.');
   }
 }
@@ -210,10 +227,25 @@ function coerceScalar(raw, type) {
 function prepareTestCases(question, testCases) {
   const params = question.functionSignature?.params;
   if (!question.functionSignature?.name || !params?.length) return testCases;
+  // Coerce one already-parsed JSON value to its parameter type. Legacy
+  // stored inputs may hold numbers as strings (an old form bug stored
+  // array items uncoerced), which numeric wrappers would read as 0.
+  const normalizeValue = (val, p) => {
+    if (val === null || val === undefined) return null;
+    if (p.type?.endsWith('[]')) {
+      const items = Array.isArray(val) ? val : [val];
+      return items.map((item) => coerceScalar(String(item), p.type.slice(0, -2)));
+    }
+    return p.type === 'String' ? String(val) : coerceScalar(String(val), p.type);
+  };
+
   return testCases.map((tc) => {
     const raw = tc.input ?? '';
     try {
-      if (Array.isArray(JSON.parse(raw))) return tc; // already canonical
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return { ...tc, input: JSON.stringify(params.map((p, i) => normalizeValue(parsed[i], p))) };
+      }
     } catch { /* legacy format — convert below */ }
 
     const lines = raw.split('\n');

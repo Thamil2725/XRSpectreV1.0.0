@@ -827,6 +827,22 @@ export default function StudentTest() {
     }
   };
 
+  // Overall-timer expiry: auto-submit unsaved answers (current-language
+  // drafts) instead of finalizing only per-question submissions, mirroring
+  // the leave-page/disqualification path. Falls back to plain finalize.
+  const doAutoSubmitTest = async () => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    hasSubmittedRef.current = true;
+    try {
+      await studentTestsApi.autoSubmit(testId, buildAutoSubmitAnswers());
+    } catch {
+      try { await studentTestsApi.submitTest(testId, () => {}); } catch { /* best-effort */ }
+    }
+    clearSession();
+    navigate('/student/submitted');
+  };
+
   // Submit the whole test 10 s after the last question is locked.
   useEffect(() => {
     if (autoSubmitCountdown === null || hasSubmitted) return;
@@ -846,7 +862,7 @@ export default function StudentTest() {
     if (timeUpCountdown <= 0) {
       setTimeUpCountdown(null);
       setShowTimeUp(false);
-      doSubmitTest();
+      doAutoSubmitTest();
       return;
     }
     const timer = setTimeout(() => setTimeUpCountdown((c) => c - 1), 1000);
@@ -1099,7 +1115,7 @@ export default function StudentTest() {
             </p>
             <button
               className="stest__warning-btn stest__warning-btn--submit"
-              onClick={() => { setShowTimeUp(false); setTimeUpCountdown(null); doSubmitTest(); }}
+              onClick={() => { setShowTimeUp(false); setTimeUpCountdown(null); doAutoSubmitTest(); }}
             >
               Submit now
             </button>

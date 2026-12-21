@@ -43,7 +43,7 @@ function combineParamValuesToInput(values, params) {
     if (raw === '') return null;
     if (isArrayType(p.type)) {
       const items = raw.split(/[\s,]+/).filter(Boolean);
-      return items.map((item) => coerceScalar(item, p.type));
+      return items.map((item) => coerceScalar(item, p.type.slice(0, -2)));
     }
     return coerceScalar(raw, p.type);
   });

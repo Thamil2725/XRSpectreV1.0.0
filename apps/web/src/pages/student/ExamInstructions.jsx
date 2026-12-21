@@ -22,7 +22,7 @@ const INSTRUCTION_SECTIONS = [
     items: [
       'Total time starts when you press "Start test" and cannot be paused. Remaining time is shown at the top.',
       'Each question also has its own allowance, which runs only while that question is open. When it expires, that question auto-submits and locks.',
-      { text: 'When total time expires, only questions you already submitted are marked — unsaved work is lost. Submit each question before moving on.', highlight: true },
+      { text: 'When total time expires, your current answers auto-submit in the language currently selected — drafts in other languages are lost. Submit each question before moving on.', highlight: true },
     ],
   },
   {
