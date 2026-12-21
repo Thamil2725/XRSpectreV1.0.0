@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7edee" />
+      <stop offset="100%" stop-color="#f4e8e9" />
+    </linearGradient>
+
+    <linearGradient id="ribbonDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b5094" />
+      <stop offset="50%" stop-color="#7b609f" />
+      <stop offset="100%" stop-color="#6b5094" />
+    </linearGradient>
+
+    <linearGradient id="ribbonMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9b80b8" />
+      <stop offset="100%" stop-color="#b195ca" />
+    </linearGradient>
+
+    <linearGradient id="ribbonSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dec7ea" />
+      <stop offset="100%" stop-color="#ecdbef" />
+    </linearGradient>
+
+    <linearGradient id="rightFadeRibbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8d71ae" />
+      <stop offset="55%" stop-color="#c6acd9" />
+      <stop offset="100%" stop-color="#ecdbef" />
+    </linearGradient>
+
+    <linearGradient id="bottomWaveGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b5094" />
+      <stop offset="45%" stop-color="#9b80b8" />
+      <stop offset="100%" stop-color="#d1b8e0" />
+    </linearGradient>
+
+    <clipPath id="artClip">
+      <rect x="46" y="48" width="1108" height="564" rx="22" ry="22" />
+    </clipPath>
+  </defs>
+
+  
+  <rect width="1200" height="660" fill="url(#bgGrad)" />
+
+  <g clip-path="url(#artClip)">
+    
+    
+    <path d="M 46,240 L 82,240 C 125,240 135,205 148,162 C 165,105 215,68 285,68 L 296,68 L 296,205 C 245,205 210,235 190,280 L 46,280 Z" fill="#dec7ea" />
+    <path d="M 46,295 L 155,295 C 180,245 225,212 285,212 L 296,212 L 296,172 C 225,172 178,210 152,265 L 46,265 Z" fill="#a78bc2" />
+    <path d="M 46,320 L 145,320 C 172,262 222,226 285,226 L 296,226 L 296,195 C 235,195 188,228 162,282 L 46,282 Z" fill="#6b5094" />
+
+    
+    <path d="M 332,48 L 485,48 L 485,135 L 405,135 C 362,135 332,102 332,58 Z" fill="#bda3d1" />
+
+    
+    <path d="M 485,48 L 545,48 L 545,110 C 545,155 495,165 495,215 L 495,290 L 442,290 L 442,205 C 442,155 485,140 485,95 Z" fill="#6b5094" />
+    <path d="M 545,48 L 605,48 L 605,125 C 605,178 545,195 545,255 L 545,310 L 495,310 L 495,215 C 495,165 545,155 545,110 Z" fill="#b195ca" />
+    <path d="M 605,48 L 662,48 L 662,150 C 662,215 585,235 585,305 L 585,335 L 545,335 L 545,255 C 545,195 605,178 605,125 Z" fill="#dec7ea" />
+
+    
+    <path d="M 662,48 L 895,48 C 965,48 1015,98 1015,168 C 1015,205 998,238 972,262 C 1012,288 1038,332 1038,382 C 1038,465 972,530 890,530 L 835,530 L 835,612 L 575,612 L 575,465 L 662,465 Z" fill="#dec7ea" />
+
+    
+    <path d="M 46,435 C 145,435 225,515 225,612 L 46,612 Z" fill="#dec7ea" />
+    <path d="M 46,465 C 128,465 195,532 195,612 L 158,612 C 158,552 108,502 46,502 Z" fill="#9b80b8" />
+    <path d="M 46,465 C 88,465 126,482 154,510 L 128,536 C 106,515 78,502 46,502 Z" fill="#6b5094" />
+
+    
+    <circle cx="296" cy="320" r="142" fill="#ecdbef" />
+    <path d="M 154,320 A 142,142 0 0,1 438,320 L 408,320 A 112,112 0 0,0 184,320 Z" fill="#c6acd9" />
+    <path d="M 184,320 A 112,112 0 0,1 408,320 L 382,320 A 86,86 0 0,0 210,320 Z" fill="#ecdbef" />
+    <circle cx="296" cy="320" r="56" fill="#bda3d1" />
+    <circle cx="296" cy="320" r="42" fill="#6b5094" />
+    <circle cx="296" cy="320" r="26" fill="#9b80b8" />
+
+    
+    
+    <path d="M 662,48 L 662,155 C 662,225 518,225 518,318 L 518,395 C 518,485 305,475 305,595 L 305,612 L 575,612 L 575,555 C 575,475 632,445 632,375 L 632,318 C 632,265 735,250 735,175 L 735,48 Z" fill="#ecdbef" />
+    
+    <path d="M 442,395 L 442,422 C 442,462 392,475 335,475 L 335,432 C 385,432 412,418 412,395 Z" fill="#9b80b8" />
+    <path d="M 472,382 L 472,435 C 472,485 415,505 335,505 L 335,475 C 392,475 442,462 442,422 L 442,382 Z" fill="#c6acd9" />
+    
+    <path d="M 565,455 C 565,535 485,555 485,612 L 385,612 C 385,548 525,525 525,455 Z" fill="url(#ribbonDeep)" />
+    <path d="M 525,455 C 525,525 385,548 385,612 L 342,612 C 342,535 498,510 498,455 Z" fill="#8d71ae" />
+    <path d="M 498,455 C 498,510 342,535 342,612 L 315,612 C 315,522 478,498 478,455 Z" fill="#bda3d1" />
+
+    
+    <path d="M 575,612 C 595,555 612,515 612,465 L 665,465 C 712,465 732,435 732,395 L 805,395 L 805,612 Z" fill="#c6acd9" />
+    <path d="M 612,465 L 652,465 C 692,465 708,442 708,408 L 765,408 L 765,545 C 715,545 662,562 612,612 Z" fill="#9b80b8" />
+    <path d="M 612,465 L 642,465 C 675,465 688,448 688,422 L 732,422 L 732,505 C 685,505 645,518 612,545 Z" fill="#6b5094" />
+
+    
+    <path d="M 758,175 A 102,102 0 1,1 962,175 C 962,235 910,275 845,275 L 775,275 C 755,275 745,295 732,320 L 685,320 C 715,285 758,245 758,175 Z" fill="#8d71ae" />
+    <circle cx="860" cy="175" r="84" fill="#a78bc2" />
+    <circle cx="860" cy="175" r="64" fill="#8d71ae" />
+    <path d="M 812,175 A 48,48 0 1,1 908,175 C 908,205 882,225 848,225 L 805,225 C 785,225 775,268 745,320 L 712,320 C 745,272 765,225 785,195 C 795,182 802,175 812,175 Z" fill="#c6acd9" />
+    <circle cx="860" cy="175" r="18" fill="#7b609f" />
+
+    
+    <circle cx="945" cy="320" r="102" fill="#c6acd9" />
+    <circle cx="945" cy="320" r="82" fill="#dec7ea" />
+    
+    <path d="M 945,388 A 68,68 0 0,0 1013,320" fill="none" stroke="#8d71ae" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 945,374 A 54,54 0 0,0 999,320" fill="none" stroke="#8d71ae" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="945" cy="320" r="52" fill="#9b80b8" />
+    <circle cx="945" cy="320" r="36" fill="#c6acd9" />
+    <circle cx="945" cy="320" r="22" fill="#6b5094" />
+
+    
+    <path d="M 945,284 L 1140,284 L 1140,320 L 975,320 C 960,320 945,305 945,284 Z" fill="url(#rightFadeRibbon)" />
+
+    
+    <path d="M 975,612 C 975,568 1012,555 1055,555 C 1095,555 1112,515 1135,485 L 1154,485 L 1154,612 Z" fill="#dec7ea" />
+
+    
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      
+      <line x1="296" y1="376" x2="296" y2="612" stroke="#8d71ae" stroke-width="7" />
+      <path d="M 296,175 L 296,155 C 296,132 314,118 338,118 L 372,118 C 395,118 412,102 412,78 L 412,48" stroke="#9b80b8" stroke-width="7" />
+      
+      <path d="M 296,435 C 296,395 348,382 348,342 L 348,320" stroke="#8d71ae" stroke-width="4.5" />
+      
+      <path d="M 296,555 C 296,535 348,522 348,492 L 348,432" stroke="#8d71ae" stroke-width="4.5" />
+      
+      <path d="M 46,435 L 122,435 C 148,435 162,402 182,402 C 202,402 202,448 225,448 L 296,448" stroke="#7b609f" stroke-width="5" />
+
+      
+      <line x1="352" y1="320" x2="522" y2="320" stroke="#8d71ae" stroke-width="7" />
+
+      
+      <path d="M 735,48 L 735,112 C 735,165 552,195 552,302 L 552,445 C 552,518 485,555 485,612" stroke="#7b609f" stroke-width="6.5" />
+
+      
+      <line x1="662" y1="48" x2="662" y2="178" stroke="#7b609f" stroke-width="6.5" />
+      <path d="M 662,178 C 662,202 645,215 625,215" stroke="#7b609f" stroke-width="6.5" />
+      <path d="M 692,135 C 712,95 745,68 795,48" stroke="#8d71ae" stroke-width="3.5" />
+
+      
+      <path d="M 552,320 C 552,272 588,262 645,262 C 695,262 718,225 718,175 C 718,132 748,108 792,108 L 815,108" stroke="#6b5094" stroke-width="7.5" />
+
+      
+      <line x1="648" y1="320" x2="892" y2="320" stroke="#6b5094" stroke-width="8" />
+
+      
+      <path d="M 745,320 C 782,320 792,355 792,395 C 792,455 835,488 895,488 L 1140,488" stroke="#6b5094" stroke-width="7.5" />
+      
+      <path d="M 812,320 C 835,320 845,355 855,395 C 865,432 895,442 945,442 L 1015,442 C 1045,442 1062,418 1092,418 L 1140,418" stroke="#6b5094" stroke-width="7" />
+      <path d="M 975,442 C 1015,442 1035,465 1075,465 L 1140,465" stroke="#6b5094" stroke-width="7" />
+
+      
+      <path d="M 952,135 L 1048,135 C 1072,135 1082,112 1105,112 L 1140,112" stroke="#b195ca" stroke-width="5.5" />
+      <line x1="962" y1="158" x2="1140" y2="158" stroke="#7b609f" stroke-width="6.5" />
+      <path d="M 962,185 L 1042,185 C 1068,185 1078,218 1105,218 L 1140,218" stroke="#7b6094" stroke-width="6.5" />
+      <path d="M 952,212 L 995,212 C 1018,212 1028,158 1048,158" stroke="#8d71ae" stroke-width="4.5" />
+
+      
+      <path d="M 905,284 C 918,272 932,268 955,268 L 1140,268" stroke="#6b5094" stroke-width="7" />
+
+      
+      <line x1="915" y1="488" x2="915" y2="612" stroke="#8d71ae" stroke-width="7" />
+      <path d="M 868,612 L 868,585 C 868,558 892,542 925,542 L 968,542 C 995,542 1005,488 1035,488" stroke="#6b5094" stroke-width="7" />
+    </g>
+
+    
+    
+    <circle cx="614" cy="320" r="34" fill="#8d71ae" />
+    <circle cx="606" cy="316" r="18" fill="#c6acd9" />
+
+    
+    <circle cx="252" cy="448" r="14" fill="#7b609f" />
+    <circle cx="296" cy="448" r="14" fill="#8d71ae" />
+
+    
+    <circle cx="692" cy="135" r="14" fill="#8d71ae" />
+    
+    <circle cx="652" cy="262" r="14" fill="#6b5094" />
+
+    
+    <circle cx="868" cy="488" r="14" fill="#6b5094" />
+    <circle cx="915" cy="488" r="15" fill="#9b80b8" />
+    <circle cx="915" cy="542" r="15" fill="#8d71ae" />
+
+    
+    <circle cx="1142" cy="112" r="13" fill="#dec7ea" />
+    <circle cx="1142" cy="158" r="13" fill="#7b609f" />
+    <circle cx="1142" cy="218" r="13" fill="#7b609f" />
+    <circle cx="1142" cy="268" r="13" fill="#6b5094" />
+    <circle cx="1142" cy="320" r="13" fill="#c6acd9" />
+    <circle cx="1142" cy="418" r="13" fill="#6b5094" />
+    <circle cx="1142" cy="465" r="13" fill="#6b5094" />
+    <circle cx="1142" cy="488" r="13" fill="#6b5094" />
+  </g>
+</svg>

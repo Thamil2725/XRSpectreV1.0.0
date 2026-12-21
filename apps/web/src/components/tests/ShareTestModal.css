@@ -1,0 +1,109 @@
+/* Share test modal — ds-modal primitives with semantic badge/button colours. */
+
+.stm-overlay.ds-backdrop {
+  background: rgba(20, 18, 14, 0.62);
+  backdrop-filter: blur(3px);
+  padding: var(--space-5);
+}
+
+.stm-modal.ds-modal {
+  width: min(100%, 520px);
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  padding: var(--space-5);
+  background: var(--surface-1);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.stm-header.ds-modal-header {
+  padding: 0 0 var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom-color: var(--border-subtle);
+}
+.stm-close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+.stm-subtitle.ds-subtitle { color: var(--text-primary); font-weight: 600; font-size: var(--fs-md); }
+.stm-hint.ds-hint { color: var(--text-muted); margin: 0 0 var(--space-4); }
+.stm-error.ds-alert--danger { margin-bottom: var(--space-3); }
+
+.stm-add { display: flex; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap; }
+/* Dropdowns are the shared CustomSelect (styled popup list, unlike the
+   native select popup); the button carries the surface/border look. */
+.stm-select { flex: 1; min-width: 160px; }
+.stm-select--sm { flex: 0 0 130px; min-width: 130px; }
+.stm-select .cselect__btn.ds-select { font-size: var(--fs-sm); }
+.stm-select .cselect__btn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stm-select .cselect__option { font-size: var(--fs-sm); }
+
+.stm-btn.ds-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-sm);
+}
+.stm-btn.ds-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 2px 12px var(--accent-soft);
+}
+.stm-btn.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.stm-loading.ds-hint,
+.stm-empty.ds-hint { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+
+.stm-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+/* One row per person: avatar + identity on the left, controls on the right. */
+.stm-item.ds-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.stm-avatar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-default);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.stm-item-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.stm-item-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+.stm-item-email {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stm-item-actions { display: flex; gap: var(--space-2); align-items: center; flex: 0 0 auto; }
+.stm-remove.ds-btn {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  background: var(--surface-2);
+  border-color: var(--border-default);
+  color: var(--danger);
+}
+.stm-remove.ds-btn:hover:not(:disabled) { background: var(--danger-soft); border-color: var(--danger); }

@@ -1,0 +1,39 @@
+.mreviews__header { margin-bottom: var(--space-6); }
+.mreviews__error { margin-bottom: var(--space-4); }
+.mreviews__loading { padding: var(--space-6); }
+
+.mreviews__email { display: block; font-size: var(--fs-xs); }
+.mreviews__actions-head,
+.mreviews__actions { text-align: right; }
+.mreviews__view-btn { color: var(--text-muted); }
+.mreviews__view-btn:hover { color: var(--accent); background: var(--accent-soft); }
+
+.mreviews__modal .ds-modal-body { gap: var(--space-5); }
+.mreviews__review-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+  gap: var(--space-5);
+}
+.mreviews__details { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.mreviews__details.ctsum { max-width: none; padding: 0; }
+.mreviews__panel { overflow: hidden; }
+.mreviews__panel-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+.mreviews__label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.mreviews__badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.mreviews__model { font-size: var(--fs-sm); color: var(--text-secondary); padding: var(--space-2); background: var(--surface-2); border-radius: var(--radius-sm); }
+
+.mreviews__facts { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--fs-sm); color: var(--text-secondary); }
+.mreviews__facts strong { color: var(--text-primary); }
+
+.mreviews__question { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.mreviews__question-head { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.mreviews__statement { margin: 0; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-secondary); }
+.mreviews__constraints { margin: 0; padding-left: var(--space-5); font-size: var(--fs-xs); color: var(--text-muted); }
+.mreviews__case { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.mreviews__case .ds-code { flex: 1; min-width: 180px; }
+
+.mreviews__modal-footer { flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 900px) {
+  .mreviews__review-grid { grid-template-columns: 1fr; }
+}

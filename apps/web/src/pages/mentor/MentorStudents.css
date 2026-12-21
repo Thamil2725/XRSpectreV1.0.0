@@ -1,0 +1,167 @@
+/* MentorStudents — self-contained styles for the mentor's student list.
+   Built on the shared ds-* primitives and tokens; no dependency on
+   ManageStudents.css. */
+
+.mstudents.ds-page { max-width: var(--content-max); }
+
+.mstudents__header { margin-bottom: var(--space-6); }
+
+.mstudents__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.mstudents__title svg { color: var(--accent); }
+
+.mstudents__banner { margin-bottom: var(--space-4); }
+.mstudents__loading { padding: var(--space-4) 0; font-size: var(--fs-sm); }
+.mstudents__empty { font-size: var(--fs-sm); }
+
+/* One bordered table: Name | College | Department | Batch | Tests taken | Actions */
+.mstudents__list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.mstudents__student { border-bottom: 1px solid var(--border-subtle); }
+.mstudents__student:last-child { border-bottom: none; }
+.mstudents__student:hover { background: var(--surface-2); }
+
+.mstudents__student-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+.mstudents__student-row--head {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.mstudents__actions-head { text-align: right; }
+
+.mstudents__name-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mstudents__student-name {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mstudents__student-email {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mstudents__taken {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mstudents__student-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Expand/collapse chevron for a student's tests-taken list. */
+.mstudents__expand-btn {
+  background: none;
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.mstudents__expand-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.mstudents__expand-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mstudents__expand-btn svg { transition: transform var(--t-fast) var(--ease-out); }
+.mstudents__expand-btn--open svg { transform: rotate(180deg); }
+
+.mstudents__no-tests {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.mstudents__student-attempts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+@media (max-width: 760px) {
+  .mstudents__student-row { grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 0.6fr); }
+  .mstudents__student-row > :nth-child(2) { display: none; } /* College */
+}
+
+.mstudents__attempt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-inset);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  transition: background var(--t-fast) var(--ease-out);
+}
+.mstudents__attempt:hover { background: var(--surface-3); }
+
+.mstudents__attempt-test {
+  color: var(--text-primary);
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mstudents__attempt-score {
+  color: var(--accent-hover);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Badge colours come from the ds-badge variants assigned in JSX. */
+.mstudents__attempt-status { flex-shrink: 0; }
+
+.mstudents__attempt-actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.mstudents__no-attempts {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.mstudents__view-btn { color: var(--text-muted); }
+.mstudents__view-btn:hover:not(:disabled) { color: var(--accent); }

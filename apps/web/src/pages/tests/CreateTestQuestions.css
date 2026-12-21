@@ -1,0 +1,286 @@
+/* Create-test step 2 — Questions. Surfaces, controls and buttons come from
+   the shared ds-* primitives; this file keeps page-specific layout only. */
+
+.ctq {
+  max-width: var(--content-max);
+}
+
+.ctq__heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.ctq__alert {
+  margin-bottom: var(--space-4);
+}
+
+.ctq__details-btn {
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ctq__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.ctq__details-row {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.ctq__details-label {
+  width: 110px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.ctq__details-row span:last-child { color: var(--text-primary); }
+
+.ctq__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ctq__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.ctq__item-num {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: var(--surface-3);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ctq__item-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.ctq__item-title { font-size: var(--fs-md); font-weight: 600; color: var(--text-primary); }
+.ctq__item-meta { font-size: var(--fs-xs); color: var(--text-muted); }
+
+.ctq__add {
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.ctq__footer {
+  justify-content: space-between;
+  margin-top: var(--space-6);
+}
+
+/* Question source toggle */
+.ctq__section {
+  margin-bottom: var(--space-5);
+}
+
+.ctq__toggle {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ctq__toggle-btn {
+  flex: 1;
+  text-align: center;
+}
+
+/* Pool mode */
+.ctq__pool-config {
+  margin-bottom: var(--space-6);
+}
+
+.ctq__field {
+  margin-bottom: var(--space-4);
+}
+
+.ctq__hint {
+  margin-top: var(--space-2);
+  line-height: 1.5;
+}
+
+.ctq__selected-pools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.ctq__pool-section {
+  overflow: hidden;
+}
+
+.ctq__pool-section-header {
+  gap: var(--space-2);
+  padding: 0 var(--space-3) 0 var(--space-1);
+}
+
+.ctq__pool-section-toggle {
+  flex: 1;
+  gap: var(--space-2);
+  text-align: left;
+}
+.ctq__pool-section-toggle:hover { background: var(--surface-2); }
+
+.ctq__pool-section-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ctq__pool-section-count { margin-left: auto; }
+
+.ctq__pool-section-remove { flex-shrink: 0; }
+
+.ctq__pool-section-body {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ctq__pool-note {
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-6);
+}
+
+.ctq__pool-cat-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.ctq__pool-cat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.ctq__pool-cat-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-radius: var(--radius-md);
+}
+.ctq__pool-cat-main:hover { background: var(--surface-3); }
+
+.ctq__pool-cat-info { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.ctq__pool-cat-name { color: var(--text-primary); font-weight: 600; }
+.ctq__pool-cat-count { display: flex; align-items: center; gap: var(--space-1); }
+
+.ctq__pool-cat-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: var(--space-3);
+  flex-shrink: 0;
+}
+
+.ctq__pool-cat-btn {
+  min-height: 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-lg);
+}
+
+.ctq__pool-cat-num {
+  min-width: 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ctq__pool-question-wrap {
+  margin-top: var(--space-2);
+}
+
+.ctq__pool-question-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: var(--space-2) 0;
+}
+
+/* One question per row: .ds-check is inline-flex, so it is overridden here. */
+.ctq__pool-question-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out);
+}
+.ctq__pool-question-item:hover { background: var(--surface-2); }
+.ctq__pool-question-item + .ctq__pool-question-item { border-top: 1px solid var(--border-subtle); }
+.ctq__pool-select-all + .ctq__pool-question-item { border-top: none; }
+
+.ctq__pool-select-all {
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-2);
+}
+
+.ctq__pool-select-all-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ctq__checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--on-accent);
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.ctq__checkbox--checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ctq__pool-question-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.ctq__pool-question-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ctq__pool-hidden-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}

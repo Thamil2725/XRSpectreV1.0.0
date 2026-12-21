@@ -1,0 +1,76 @@
+/* Create-test step 3 — Schedule (also used for the "extend window" flow).
+   All surfaces, inputs and buttons use the shared ds-* primitives. */
+
+.cts {
+  max-width: var(--content-max);
+}
+
+.cts__heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.cts__error {
+  margin-bottom: var(--space-4);
+}
+
+.cts__cards-row {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.cts__card--times { flex: 1; }
+.cts__card--security { width: 280px; flex-shrink: 0; }
+
+.cts__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cts__row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.cts__row--narrow {
+  margin-top: var(--space-2);
+}
+
+.cts__input-group {
+  flex: 1;
+  min-width: 0;
+}
+.cts__input-group svg { color: var(--text-muted); flex-shrink: 0; }
+
+.cts__input--sm {
+  width: 80px;
+  text-align: center;
+}
+
+.cts__hint {
+  line-height: 1.5;
+}
+
+.cts__toggle-row {
+  margin-bottom: var(--space-2);
+}
+
+.cts__toggle {
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.cts__footer {
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (max-width: 760px) {
+  .cts__cards-row { flex-direction: column; }
+  .cts__card--security { width: 100%; }
+}

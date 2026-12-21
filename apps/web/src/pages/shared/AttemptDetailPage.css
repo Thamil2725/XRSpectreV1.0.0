@@ -1,0 +1,394 @@
+.adp {
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--text-primary);
+}
+
+/* ── topbar ── */
+.adp__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+/* ds-btn / ds-btn--ghost supply the back button's geometry + states. */
+.adp__back {
+  padding: 0 var(--space-2);
+}
+
+/* ds-btn / ds-btn--primary supply the download action's geometry + states. */
+
+.adp__loading {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.adp__loading--error { color: var(--danger); }
+
+/* ── title + student inline ── */
+.adp__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+/* ds-title supplies the shared title scale + typography. */
+
+.adp__student-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.adp__student-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink-800);
+  border: 1px solid var(--ink-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--amber-400);
+  flex-shrink: 0;
+}
+
+.adp__student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.adp__student-name {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--paper-100);
+  line-height: 1.2;
+}
+
+.adp__student-org {
+  font-size: 0.7rem;
+  color: var(--ink-500);
+  line-height: 1.2;
+}
+
+/* ── dashboard card (ds-card supplies surface/border/radius/shadow) ── */
+.adp__dashboard {
+  display: flex;
+  align-items: stretch;
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-7);
+  gap: var(--space-6);
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.adp__dashboard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* ds-stat supplies the tile surface, border and radius. */
+.adp__dash-score {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.adp__dash-score-num {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.adp__dash-trophy {
+  color: var(--amber-400);
+  margin-right: 6px;
+}
+
+.adp__dash-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--paper-100);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.adp__dash-of {
+  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  color: var(--ink-500);
+  font-weight: 400;
+  padding: 0 5px;
+  position: relative;
+  top: 2px;
+}
+
+.adp__dash-pct {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  align-self: center;
+}
+
+.adp__dash-pct--full { background: var(--success-soft); color: var(--success); }
+.adp__dash-pct--partial { background: var(--warning-soft); color: var(--accent-hover); }
+.adp__dash-pct--zero { background: var(--surface-2); color: var(--text-muted); }
+
+.adp__dash-divider {
+  width: 1px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.adp__dash-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  flex: 1;
+}
+
+.adp__dash-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-200);
+}
+
+.adp__dash-meta-icon { color: var(--text-faint); flex-shrink: 0; }
+.adp__dash-meta-icon--full { color: var(--success); }
+
+.adp__dash-meta-val {
+  font-weight: 700;
+  color: var(--paper-200);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.adp__dash-meta-label {
+  color: var(--ink-400);
+  font-size: 0.75rem;
+}
+
+.adp__dash-meta-item--warn { color: var(--amber-400); }
+.adp__dash-meta-item--warn .adp__dash-meta-val { color: var(--amber-400); }
+
+.adp__dash-meta-item--danger { color: var(--danger); }
+.adp__dash-meta-item--danger .adp__dash-meta-val { color: var(--danger); }
+.adp__dash-meta-item--danger .adp__dash-meta-icon { color: var(--danger); }
+
+/* ── time details (right side) ── */
+.adp__dash-times {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.adp__dash-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adp__dash-time-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+  width: 48px;
+}
+
+.adp__dash-time-val {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--ink-400);
+}
+
+/* ds-badge + ds-badge--{success,danger,neutral} supply the tag styling. */
+
+/* ── questions list ── */
+.adp__questions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ds-card supplies the surface, border, radius and shadow. */
+.adp__q {
+  overflow: hidden;
+  transition: border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.adp__q:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+
+.adp__q-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--paper-200);
+  font-size: 13px;
+}
+
+.adp__q-header:hover { background: var(--surface-2); }
+
+.adp__q-icon { flex-shrink: 0; }
+.adp__q-icon--full { color: var(--success); }
+.adp__q-icon--partial { color: var(--accent-hover); }
+.adp__q-icon--zero { color: var(--danger); }
+.adp__q-icon--none { color: var(--ink-500); }
+
+.adp__q-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-300);
+  background: var(--ink-800);
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.adp__q-title {
+  flex: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adp__q-cases {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 2px 7px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.adp__q-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-400);
+  background: var(--ink-800);
+  padding: 2px 7px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.adp__q-chevron { color: var(--ink-500); flex-shrink: 0; }
+
+/* ── question body ── */
+.adp__q-body {
+  padding: 0 16px 14px 42px;
+}
+
+.adp__q-empty {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  font-style: italic;
+}
+
+/* ── submissions ── */
+.adp__subs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adp__sub-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--ink-850);
+  border: 1px solid var(--ink-800);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  color: var(--paper-200);
+}
+
+.adp__sub-header:hover { background: var(--ink-800); }
+
+.adp__status-icon--pass { color: var(--success); }
+.adp__status-icon--fail { color: var(--danger); }
+.adp__status-icon--partial { color: var(--accent-hover); }
+.adp__status-icon--pending { color: var(--text-muted); }
+
+.adp__sub-lang {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-400);
+  background: var(--ink-900);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.adp__sub-pts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber-400);
+  background: rgba(216,155,74,0.1);
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+.adp__sub-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-500);
+}
+
+.adp__sub-chevron { color: var(--ink-500); flex-shrink: 0; }
+
+/* ds-code supplies the surface, border, radius, padding and monospace type. */
+.adp__code {
+  margin: 0;
+  white-space: pre;
+  max-height: 400px;
+  overflow: auto;
+}
+
+.adp__sub-review {
+  color: var(--info);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  margin-left: var(--space-2);
+}
+
+.adp__feedback {
+  font-size: var(--fs-sm);
+  border-radius: 0;
+  border-width: 1px 0 0;
+}

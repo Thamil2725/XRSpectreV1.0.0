@@ -1,0 +1,107 @@
+.qrail {
+  width: 54px;
+  border-right: 1px solid var(--code-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+  flex-shrink: 0;
+}
+
+.qrail__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.qrail__item {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  /* Untouched: neutral panel fill, muted border/text. */
+  border: 1.5px solid var(--code-border);
+  background: var(--code-panel);
+  color: var(--code-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.qrail__item:hover {
+  border-color: var(--code-muted);
+  color: var(--code-text);
+}
+
+.qrail__item:disabled {
+  cursor: default;
+}
+
+/* Attempted (work started, not submitted/solved): accent fill. */
+.qrail__item--attempted {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Solved (all sample tests pass, not yet submitted): soft green. */
+.qrail__item--solved {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.qrail__item--timedOut {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Submitted (locked): soft green like solved, plus a small tick badge in
+   the corner — the question number stays visible. */
+.qrail__item--locked {
+  border: 2px solid var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+  opacity: 1;
+}
+
+.qrail__item--locked:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.qrail__tick {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--success);
+  border: 1.5px solid var(--surface-page);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Current question: accent ring + slight scale, on top of its status fill. */
+.qrail__item--active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transform: scale(1.12);
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}

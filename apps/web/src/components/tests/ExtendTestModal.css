@@ -1,0 +1,88 @@
+/* Extend test modal — ds-modal based with tokenized surfaces and controls. */
+
+.etm__overlay.ds-backdrop {
+  background: rgba(20, 18, 14, 0.62);
+  backdrop-filter: blur(3px);
+  padding: var(--space-5);
+}
+
+.etm.ds-modal {
+  width: min(100%, 460px);
+  max-height: min(88vh, 900px);
+  background: var(--surface-1);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.etm__header.ds-modal-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom-color: var(--border-subtle);
+}
+.etm__header-left { display: flex; align-items: center; gap: var(--space-2); }
+.etm__header-left svg { color: var(--accent); }
+.etm__header-left .ds-modal-title { font-size: var(--fs-lg); color: var(--text-primary); }
+.etm__close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+
+.etm__body.ds-modal-body {
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+.etm__desc.ds-hint { color: var(--text-muted); }
+
+.etm__card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.etm__fieldset.ds-field { gap: var(--space-2); }
+.etm__label.ds-label { color: var(--text-muted); }
+
+.etm__readonly.ds-code {
+  background: var(--surface-3);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+  min-height: 38px;
+  opacity: 1;
+}
+
+.etm__row { display: flex; gap: var(--space-3); }
+
+.etm__input-group.ds-input-group {
+  background: var(--surface-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  min-height: 38px;
+}
+.etm__input-group.ds-input-group:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.etm__error.ds-error-text { margin: 0; }
+
+.etm__footer.ds-modal-footer {
+  padding: var(--space-4) var(--space-5);
+  border-top-color: var(--border-subtle);
+}
+
+.etm__btn.ds-btn { font-size: var(--fs-sm); }
+.etm__btn--primary.ds-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.etm__btn--primary.ds-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 2px 12px var(--accent-soft);
+}
+.etm__btn--primary.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }

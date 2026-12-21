@@ -1,0 +1,21 @@
+{
+  "name": "xrspectre",
+  "version": "1.0.0",
+  "private": true,
+  "description": "XRSpectre — online coding-assessment platform (apps/api + apps/web)",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev:api": "npm --prefix apps/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint",
+    "start": "npm --prefix apps/api run start",
+    "db:up": "docker compose -f apps/api/docker-compose.yml up -d postgres",
+    "db:down": "docker compose -f apps/api/docker-compose.yml down",
+    "test:smoke": "npm --prefix apps/api run test:smoke",
+    "e2e": "npm --prefix apps/web run e2e"
+  },
+  "license": "UNLICENSED"
+}

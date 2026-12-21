@@ -1,0 +1,22 @@
+import { api } from './client.js';
+
+export const createTest = (payload) => api.post('/admin/tests', payload);
+export const listTests = () => api.get('/admin/tests');
+export const getTestDetails = (testId) => api.get(`/admin/tests/${testId}`);
+export const updateAudience = (testId, payload) => api.patch(`/admin/tests/${testId}/audience`, payload);
+export const addQuestion = (testId, payload) => api.post(`/admin/tests/${testId}/questions`, payload);
+export const updateQuestion = (testId, questionId, payload) => api.patch(`/admin/tests/${testId}/questions/${questionId}`, payload);
+export const removeQuestion = (testId, questionId) => api.delete(`/admin/tests/${testId}/questions/${questionId}`);
+export const scheduleTest = (testId, payload) => api.post(`/admin/tests/${testId}/schedule`, payload);
+export const reopenTest = (testId, payload) => api.post(`/admin/tests/${testId}/reopen`, payload);
+export const deleteTest = (testId) => api.delete(`/admin/tests/${testId}`);
+export const deleteAllTests = () => api.delete('/admin/tests');
+export const getTestStats = (testId) => api.get(`/admin/tests/${testId}/stats`);
+export const listMentorSubmissions = () => api.get('/admin/tests/mentor-submissions');
+export const getReviewDetail = (testId) => api.get(`/admin/tests/${testId}/review-detail`);
+export const approveMentorTest = (testId, message) => api.post(`/admin/tests/${testId}/approve`, { message: message || '' });
+export const rejectMentorTest = (testId, comment) => api.post(`/admin/tests/${testId}/reject`, { comment });
+export const listTestShares = (testId) => api.get(`/admin/tests/${testId}/shares`);
+export const addTestShare = (testId, payload) => api.post(`/admin/tests/${testId}/shares`, payload);
+export const updateTestShare = (testId, shareId, payload) => api.patch(`/admin/tests/${testId}/shares/${shareId}`, payload);
+export const removeTestShare = (testId, shareId) => api.delete(`/admin/tests/${testId}/shares/${shareId}`);

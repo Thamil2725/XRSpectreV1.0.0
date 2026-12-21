@@ -1,0 +1,486 @@
+.stest {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-950);
+}
+
+.stest__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.stest__problem {
+  width: 40%;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.stest__editor {
+  flex: 1;
+  min-width: 0;
+}
+
+.stest__split-handle {
+  width: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.stest__split-handle:hover .stest__split-bar,
+.stest__split-handle:active .stest__split-bar {
+  background: var(--ink-400);
+}
+
+.stest__split-bar {
+  width: 3px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--ink-600);
+  transition: background 0.15s ease;
+}
+
+.stest__subjective {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.stest__subjective-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ink-750);
+  flex-shrink: 0;
+}
+
+.stest__subjective-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+}
+
+.stest__subjective-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 0 var(--space-4);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.stest__subjective-submit:hover:not(:disabled) { background: var(--amber-300); }
+.stest__subjective-submit:active:not(:disabled) { transform: scale(0.97); }
+.stest__subjective-submit:disabled { opacity: 0.4; cursor: default; }
+
+.stest__subjective-textarea {
+  flex: 1;
+  background: var(--ink-900);
+  color: var(--paper-200);
+  border: none;
+  resize: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 16px 18px;
+  min-height: 0;
+}
+.stest__subjective-textarea:focus { outline: none; }
+.stest__subjective-textarea::placeholder { color: var(--ink-500); }
+
+.stest__subjective-output {
+  height: 48px;
+  border-top: 1px solid var(--ink-750);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  flex-shrink: 0;
+}
+
+.stest__subjective-result {
+  margin: 0;
+  font-size: 13px;
+  color: var(--teal-500);
+}
+.stest__subjective-result--error { color: var(--red-500); }
+
+/* The exam workspace intentionally stays dark. All colours come from the
+   shared code tokens in design-system.css so the panels stay consistent. */
+.stest--dark {
+  background: var(--code-bg);
+}
+
+.stest--dark .stest__body {
+  background: var(--code-bg);
+}
+
+.stest--dark .stest__problem {
+  background: var(--code-panel);
+}
+
+.stest--dark .stest__editor {
+  background: var(--code-bg);
+}
+
+.stest--dark .stest__subjective-toolbar {
+  background: var(--code-panel);
+  border-bottom-color: var(--code-border);
+}
+
+.stest--dark .stest__subjective-label {
+  color: var(--code-muted);
+}
+
+.stest--dark .stest__subjective-textarea {
+  background: var(--code-bg);
+  color: var(--code-text);
+}
+
+.stest--dark .stest__subjective-textarea::placeholder {
+  color: var(--code-muted);
+}
+
+.stest--dark .stest__subjective-output {
+  background: var(--code-bg);
+  border-top-color: var(--code-border);
+}
+
+.stest--dark .stest__subjective-result {
+  color: var(--code-accent);
+}
+.stest--dark .stest__subjective-result--error {
+  color: var(--code-error);
+}
+
+.stest--dark .stest__split-bar {
+  background: var(--code-muted);
+}
+.stest--dark .stest__split-handle:hover .stest__split-bar,
+.stest--dark .stest__split-handle:active .stest__split-bar {
+  background: var(--code-text);
+}
+
+.stest__loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-300);
+  font-size: 14px;
+  background: var(--ink-950);
+}
+
+.stest__loading--error {
+  color: var(--red-500);
+}
+
+/* Quiet navigation bar between questions. */
+.stest__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 16px;
+  flex-shrink: 0;
+  background: var(--code-bg);
+  border-top: 1px solid var(--code-border);
+}
+
+.stest__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--code-border);
+  background: transparent;
+  color: var(--code-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.stest__nav-btn:hover:not(:disabled) { background: var(--code-panel); border-color: var(--code-muted); }
+.stest__nav-btn:disabled { opacity: 0.35; cursor: default; }
+.stest__nav-btn--finish { border-color: var(--accent); color: var(--accent); }
+
+.stest__nav-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--code-muted);
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stest__warning-banner {
+  color: var(--code-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-align: center;
+  padding: 4px 12px 5px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+/* Floating self-view camera tile. Purely local: no frames leave the browser.
+   Draggable anywhere within the viewport (position is remembered). */
+.stest__webcam {
+  position: fixed;
+  right: 12px;
+  bottom: 58px;
+  width: 160px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--code-panel);
+  border: 1px solid var(--code-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.stest__webcam--dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+}
+
+.stest__webcam-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror, like a selfie view */
+  pointer-events: none;   /* let the tile handle the drag */
+}
+.stest__webcam--off .stest__webcam-video { display: none; }
+
+.stest__webcam-fallback {
+  font-size: 11px;
+  color: var(--code-muted);
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Submission progress overlay — ds-backdrop supplies the dim + blur. */
+.stest__progress-overlay {
+  position: fixed; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-backdrop);
+  animation: fadeIn var(--t-base) var(--ease-out) both;
+}
+.stest__progress-overlay .stl__techui {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+
+/* Warning / confirmation modal — ds-modal supplies surface, border, radius,
+   shadow and the scale-in animation; this block only handles inner layout. */
+.stest__warning-modal {
+  width: min(100%, 380px);
+  padding: var(--space-7) var(--space-6) var(--space-5);
+  align-items: center;
+  gap: var(--space-1);
+  position: relative;
+  z-index: var(--z-modal);
+  text-align: center;
+}
+
+.stest__warning-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warning-soft);
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+}
+
+.stest__warning-icon--error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  animation: warningPulse 1.5s ease-in-out infinite;
+}
+
+.stest__warning-icon--amber {
+  background: var(--warning-soft);
+  color: var(--accent-hover);
+}
+
+@keyframes warningPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--danger-soft); }
+  50% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.stest__warning-title {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.stest__warning-title--error {
+  color: var(--danger);
+}
+
+.stest__warning-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.stest__warning-dots {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.stest__warning-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1.5px solid var(--border-default);
+  transition: background var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+
+.stest__warning-dot--filled {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+
+.stest__warning-count {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin: var(--space-1) 0 var(--space-4);
+  font-weight: 500;
+}
+
+.stest__warning-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--space-3) 0;
+}
+
+.stest__warning-countdown-num {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+}
+
+.stest__warning-countdown-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+.stest__warning-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.stest__warning-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.stest__warning-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.stest__warning-btn--submit {
+  background: var(--danger);
+  color: var(--surface-1);
+}
+
+.stest__warning-btn--submit:hover {
+  background: var(--red-700);
+}
+
+.stest__warning-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.stest__blocker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  letter-spacing: -0.01em;
+}
+.stest__blocker-btn:active { transform: scale(0.97); }
+
+.stest__blocker-btn--leave {
+  background: var(--danger);
+  color: var(--surface-1);
+}
+.stest__blocker-btn--leave:hover { background: var(--red-700); }
+
+.stest__blocker-btn--stay {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.stest__blocker-btn--stay:hover { background: var(--accent-hover); }
+
+@media (max-width: 900px) {
+  .stest__body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .stest__problem, .stest__editor {
+    flex: none;
+    height: 70vh;
+  }
+}

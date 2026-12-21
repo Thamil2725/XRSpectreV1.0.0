@@ -1,0 +1,124 @@
+/* Analysis modal — ds-modal layout, ds-stat metrics, semantic badges. */
+
+.amodal__overlay.ds-backdrop {
+  align-items: center;
+  background: rgba(20, 18, 14, 0.62);
+  backdrop-filter: blur(3px);
+  padding: var(--space-5);
+}
+
+.amodal.ds-modal--wide {
+  width: min(100%, 700px);
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  background: var(--surface-1);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.amodal__header.ds-modal-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom-color: var(--border-subtle);
+}
+.amodal__title-group { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.amodal__title.ds-modal-title { font-size: var(--fs-lg); color: var(--text-primary); }
+.amodal__status.ds-badge { flex-shrink: 0; }
+.amodal__close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+
+.amodal__loading.ds-hint { padding: var(--space-5); color: var(--text-muted); font-size: var(--fs-md); }
+.amodal__error.ds-alert--danger { margin: var(--space-5); }
+
+.amodal__body.ds-modal-body {
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+
+.amodal__metrics { display: flex; gap: var(--space-3); margin-bottom: var(--space-2); }
+.amodal__metric.ds-stat {
+  flex: 1;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border-color: var(--border-default);
+}
+.amodal__metric-value.ds-stat-value {
+  font-size: var(--fs-2xl);
+  color: var(--accent);
+  margin-bottom: var(--space-1);
+}
+.amodal__metric-label.ds-stat-label { text-align: center; color: var(--text-muted); }
+
+.amodal__section { margin-bottom: var(--space-2); }
+.amodal__section:last-child { margin-bottom: 0; }
+.amodal__subhead.ds-label { color: var(--text-muted); margin-bottom: var(--space-2); }
+
+.amodal__dept-table.ds-table-wrap {
+  background: var(--surface-1);
+  border-color: var(--border-default);
+}
+.amodal__dept-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.7fr;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.amodal__dept-row:last-child { border-bottom: none; }
+.amodal__dept-row--head {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.amodal__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 180px;
+  padding: var(--space-1) 0;
+}
+
+.amodal__bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+.amodal__bar-count { font-size: var(--fs-xs); font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1); }
+.amodal__bar-track {
+  width: 100%;
+  max-width: 36px;
+  height: 120px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+.amodal__bar-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: height var(--t-slow) var(--ease-out);
+}
+.amodal__bar-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); margin-top: var(--space-1); white-space: nowrap; }
+
+.amodal__hint.ds-alert--info {
+  border-color: var(--info);
+  background: var(--info-soft);
+  color: var(--text-primary);
+  font-style: normal;
+  font-size: var(--fs-sm);
+}

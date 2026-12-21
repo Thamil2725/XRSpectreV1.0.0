@@ -1,0 +1,60 @@
+/* Create-test step 4 — Review. Cards, buttons and alerts come from the
+   shared ds-* primitives; this file only carries page layout. */
+
+.ctsum {
+  max-width: var(--content-max);
+}
+
+.ctsum__heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.ctsum__error {
+  margin-bottom: var(--space-4);
+}
+
+.ctsum__empty .ds-btn {
+  margin-top: var(--space-4);
+}
+
+.ctsum__card {
+  margin-bottom: var(--space-4);
+}
+
+.ctsum__card-title {
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ctsum__card-title svg { color: var(--accent); }
+
+.ctsum__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.ctsum__label {
+  flex-shrink: 0;
+  width: 140px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ctsum__value {
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.ctsum__footer {
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

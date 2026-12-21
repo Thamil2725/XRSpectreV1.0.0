@@ -1,0 +1,152 @@
+/* Attempt detail modal — ds-modal shell, ds-stat metrics, semantic badges. */
+
+.adm__overlay.ds-backdrop {
+  background: rgba(20, 18, 14, 0.62);
+  backdrop-filter: blur(3px);
+  padding: var(--space-5);
+}
+
+.adm.ds-modal {
+  width: min(100%, 720px);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-1);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.adm__header.ds-modal-header {
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  border-bottom-color: var(--border-subtle);
+  flex-shrink: 0;
+}
+.adm__header .ds-modal-title { font-size: var(--fs-lg); color: var(--text-primary); }
+.adm__subtitle.ds-subtitle { margin-top: var(--space-1); color: var(--text-muted); }
+.adm__close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+
+.adm__loading.ds-hint {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+.adm__loading--error.ds-alert--danger {
+  margin: var(--space-5);
+  text-align: left;
+}
+
+/* ── stats bar ── */
+.adm__stats {
+  display: flex;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.adm__stat.ds-stat {
+  padding: 0;
+  gap: var(--space-1);
+  background: transparent;
+  border: 0;
+}
+.adm__stat-value.ds-stat-value { font-size: var(--fs-xl); color: var(--text-primary); }
+.adm__stat-label.ds-stat-label { color: var(--text-muted); }
+.adm__stat--warn .adm__stat-value { color: var(--danger); }
+
+/* ── questions list ── */
+.adm__questions {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2) 0;
+}
+
+.adm__q { border-bottom: 1px solid var(--border-subtle); }
+.adm__q:last-child { border-bottom: none; }
+
+.adm__q-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: var(--space-3) var(--space-5);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+.adm__q-header:hover { background: var(--surface-2); color: var(--text-primary); }
+.adm__q-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.adm__q-num.ds-badge {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--surface-3);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.adm__q-title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm__q-score { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-secondary); flex-shrink: 0; }
+.adm__q-pct.ds-badge { flex-shrink: 0; }
+/* Semantic colours come from ds-badge--success / --warning / --neutral. */
+.adm__q-pct--full,
+.adm__q-pct--partial,
+.adm__q-pct--zero { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; }
+
+/* ── question body ── */
+.adm__q-body { padding: 0 var(--space-5) var(--space-3) var(--space-8); }
+.adm__q-meta { display: flex; gap: var(--space-4); margin-bottom: var(--space-2); flex-wrap: wrap; }
+.adm__q-meta span { display: flex; align-items: center; gap: var(--space-1); font-size: var(--fs-xs); color: var(--text-muted); }
+.adm__q-empty { font-size: var(--fs-sm); color: var(--text-faint); font-style: italic; }
+
+/* ── submissions ── */
+.adm__subs { display: flex; flex-direction: column; gap: 2px; }
+.adm__sub { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+.adm__sub-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  background: var(--surface-2);
+  border: 0;
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  text-align: left;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.adm__sub-header:hover { background: var(--surface-3); color: var(--text-primary); }
+.adm__sub-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.adm__status-icon--pass { color: var(--success); }
+.adm__status-icon--fail { color: var(--danger); }
+.adm__status-icon--partial { color: var(--warning); }
+.adm__status-icon--pending { color: var(--text-muted); }
+
+.adm__sub-lang { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-secondary); }
+.adm__sub-score { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+.adm__sub-pts { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; color: var(--accent); }
+.adm__sub-time { margin-left: auto; font-size: var(--fs-xs); color: var(--text-faint); }
+
+.adm__code.ds-code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  padding: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+  max-height: 300px;
+}

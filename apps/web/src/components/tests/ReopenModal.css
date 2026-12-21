@@ -1,0 +1,86 @@
+/* Reopen test modal — ds-modal based, warm token surfaces throughout. */
+
+.rmodal__overlay.ds-backdrop {
+  background: rgba(20, 18, 14, 0.62);
+  backdrop-filter: blur(3px);
+  padding: var(--space-5);
+}
+
+.rmodal.ds-modal {
+  width: min(100%, 560px);
+  max-height: min(88vh, 900px);
+  background: var(--surface-1);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.rmodal__header.ds-modal-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom-color: var(--border-subtle);
+  margin-bottom: 0;
+}
+.rmodal__close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
+.rmodal__subtitle.ds-subtitle { color: var(--text-secondary); }
+.rmodal__loading.ds-hint { margin: var(--space-5) 0 0; }
+.rmodal__error.ds-alert--danger { margin: var(--space-5) 0 0; }
+
+.rmodal__body.ds-modal-body {
+  padding: var(--space-5);
+  gap: var(--space-4);
+}
+
+.rmodal__field.ds-field { flex: 1; gap: var(--space-2); }
+.rmodal__label.ds-label { color: var(--text-muted); }
+
+.rmodal__input.ds-input {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+}
+/* No more white islands inside the dark theme. */
+.rmodal__input--readonly.ds-input {
+  background: var(--surface-3);
+  border-color: var(--border-default);
+  color: var(--text-secondary);
+  opacity: 1;
+  cursor: default;
+}
+
+.rmodal__input-group.ds-input-group {
+  background: var(--surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  min-height: 38px;
+}
+.rmodal__input-group.ds-input-group:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.rmodal__row { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+
+.rmodal__footer.ds-modal-footer {
+  padding: var(--space-4) var(--space-5);
+  border-top-color: var(--border-subtle);
+  margin-top: 0;
+}
+
+.rmodal__cancel.ds-btn { font-size: var(--fs-sm); }
+.rmodal__submit.ds-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-sm);
+}
+.rmodal__submit.ds-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 2px 12px var(--accent-soft);
+}
+.rmodal__submit.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; }

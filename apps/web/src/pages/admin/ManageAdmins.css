@@ -1,0 +1,143 @@
+/* ManageAdmins — local layer on top of the shared ds-* primitives. */
+
+.madmins.ds-page { max-width: var(--content-max); }
+
+.madmins__header { margin-bottom: var(--space-6); }
+
+.madmins__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.madmins__title svg { color: var(--accent); }
+
+.madmins__btn { gap: var(--space-2); }
+.madmins__btn--primary { color: var(--on-accent); }
+
+.madmins__banner { margin-bottom: var(--space-4); }
+
+.madmins__form {
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+.madmins__form-title { margin: 0 0 var(--space-3); }
+
+.madmins__form-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.madmins__input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.madmins__loading {
+  padding: var(--space-4) 0;
+  font-size: var(--fs-sm);
+}
+
+.madmins__empty { font-size: var(--fs-sm); }
+
+/* One bordered table: Admin | Status | Last seen | Joined | Actions */
+.madmins__list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.madmins__row {
+  display: grid;
+  grid-template-columns: 2.2fr 0.9fr 1.5fr 1fr 0.6fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+.madmins__row:last-child { border-bottom: none; }
+.madmins__row--head {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.madmins__row--head span:last-child { text-align: right; }
+.madmins__row:not(.madmins__row--head):hover { background: var(--surface-2); }
+
+.madmins__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.madmins__admin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.madmins__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.madmins__name {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.madmins__email {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.madmins__lastseen,
+.madmins__date {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.madmins__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .madmins__row { grid-template-columns: 2fr 0.8fr 1fr 0.5fr; }
+  .madmins__row > :nth-child(3) { display: none; } /* Last seen */
+}
+
+.madmins__delete-btn { color: var(--text-muted); }
+.madmins__delete-btn:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-soft);
+}

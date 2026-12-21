@@ -1,0 +1,82 @@
+/* Stepper — built on the ds-toolbar surface and shared tokens. */
+
+.pt {
+  gap: 0;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.pt__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.pt__circle {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--border-default);
+  color: var(--text-muted);
+  transition: background var(--t-base) var(--ease-out),
+              color var(--t-base) var(--ease-out),
+              box-shadow var(--t-base) var(--ease-out);
+}
+
+.pt__step--done .pt__circle {
+  background: var(--success);
+  color: var(--ink-950);
+}
+
+.pt__step--active .pt__circle {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.pt__label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.pt__step--done .pt__label {
+  color: var(--success);
+}
+
+.pt__step--active .pt__label {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.pt__line {
+  flex: 1;
+  height: 2px;
+  background: var(--border-default);
+  margin: 0 var(--space-2);
+  min-width: var(--space-4);
+  border-radius: var(--radius-pill);
+  transition: background var(--t-base) var(--ease-out);
+}
+
+.pt__step--done + .pt__step .pt__line,
+.pt__step--done .pt__line {
+  background: var(--success);
+}
+
+@media (max-width: 600px) {
+  .pt { padding: var(--space-2) var(--space-3); }
+  .pt__label { display: none; }
+  .pt__step { gap: var(--space-1); }
+}

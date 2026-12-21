@@ -1,0 +1,42 @@
+.errb {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-9) var(--space-5);
+  background: var(--surface-page);
+}
+
+.errb__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.errb__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.errb__text {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.errb__details {
+  width: 100%;
+  max-height: 320px;
+  overflow: auto;
+  text-align: left;
+  color: var(--text-secondary);
+}
