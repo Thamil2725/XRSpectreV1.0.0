@@ -76,8 +76,6 @@ services:
       # ── Networking ────────────────────────────────────────────────────
       - key: TRUST_PROXY        # Render puts one proxy in front of the app
         value: "1"
-      - key: ENFORCE_ATTEMPT_IP_LOCK
-        value: "true"
 
       # ── Dates in generated PDFs / spreadsheets ───────────────────────
       # The server formats dates in its own time zone; set yours here.

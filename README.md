@@ -90,7 +90,6 @@ flagged "needs review".
 | Variable | Default | Purpose |
 |---|---|---|
 | `TRUST_PROXY` | `1` | Reverse proxies in front of the app |
-| `ENFORCE_ATTEMPT_IP_LOCK` | `true` | Lock an attempt to the IP it started from (anti-cheat). Set `false` if students' IPs change mid-test (mobile/dual-stack networks). |
 | `CLIENT_ORIGIN` | — | Only if the frontend is hosted on a different origin |
 | `STATIC_DIR` | `apps/web/dist` | Built frontend location |
 | `TZ` | `Asia/Kolkata` in `render.yaml` | Time zone for the dates printed in PDFs and spreadsheets. Hosting platforms default to UTC, so set it to where your users are. |

@@ -123,11 +123,6 @@ export const config = Object.freeze({
   onlineCompilerApiKey: string('ONLINE_COMPILER_API_KEY'),
   onlineCompilerConfigured: Boolean(string('ONLINE_COMPILER_API_KEY')),
 
-  // Anti-cheat: lock an attempt to the network it was started from.
-  // Students behind carrier-grade NAT or dual-stack IPv4/IPv6 can change
-  // IP mid-test, so this can be disabled per deployment.
-  enforceAttemptIpLock: bool('ENFORCE_ATTEMPT_IP_LOCK', true),
-
   // Subjective-answer grading (see services/aiEvaluationService.js).
   ai: Object.freeze({
     provider: oneOf('AI_EVALUATION_PROVIDER', AI_PROVIDERS, 'stub'),

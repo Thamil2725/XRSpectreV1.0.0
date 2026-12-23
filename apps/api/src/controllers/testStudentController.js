@@ -1,5 +1,4 @@
 import { prisma } from '../config/prisma.js';
-import { config } from '../config/env.js';
 import { asyncHandler, HttpError } from '../middleware/errorHandler.js';
 import { runCodeSchema, submitCodeSchema, autoSubmitSchema } from '../domain/testValidation.js';
 import { generateWrapper } from '../domain/wrapperGenerator.js';
@@ -22,29 +21,15 @@ const ATTEMPT_WITH_ASSIGNMENTS = {
   },
 };
 
-// IP used for the "same network" anti-cheat lock. `req.ip` honours the
-// TRUST_PROXY setting: it is the address our own proxy saw, not the
-// left-most X-Forwarded-For entry, which the client can set to anything.
-// This is a heuristic, not an authentication factor.
+// Client IP recorded on the attempt for audit/reporting only. `req.ip`
+// honours the TRUST_PROXY setting: it is the address our own proxy saw,
+// not the left-most X-Forwarded-For entry, which the client can set to
+// anything. Attempts are intentionally NOT locked to this address:
+// students' networks legitimately change mid-test (dynamic IPs,
+// IPv4/IPv6 flips, Wi-Fi/VPN switches), and camera proctoring plus the
+// browser-fingerprint lock below are the anti-cheat controls.
 function getClientIp(req) {
   return req.ip || req.socket?.remoteAddress || 'unknown';
-}
-
-// Canonical key for the IP comparison: strips zone ids and IPv4-mapped
-// prefixes, and for IPv6 compares only the first 64 bits — privacy
-// extensions rotate the interface identifier within the same /64 network
-// (and dual-stack clients flip between IPv4/IPv6), which must not look
-// like a network change.
-function ipLockKey(ip) {
-  if (!ip || ip === 'unknown') return 'unknown';
-  let v = String(ip).trim().toLowerCase().split('%')[0];
-  if (v.startsWith('::ffff:')) v = v.slice(7);
-  if (!v.includes(':')) return v;
-  const halves = v.split('::');
-  const left = halves[0] ? halves[0].split(':').filter(Boolean) : [];
-  const right = halves.length > 1 && halves[1] ? halves[1].split(':').filter(Boolean) : [];
-  const groups = [...left, ...Array(8 - left.length - right.length).fill('0'), ...right];
-  return groups.slice(0, 4).join(':');
 }
 
 function getFingerprint(req) {
@@ -55,9 +40,6 @@ function getFingerprint(req) {
 function assertFingerprintMatch(req, attempt) {
   if (attempt.browserFingerprint && getFingerprint(req) !== attempt.browserFingerprint) {
     throw new HttpError(403, 'This test must be taken from the same browser where it was started. If you believe this is an error, contact your instructor.');
-  }
-  if (config.enforceAttemptIpLock && attempt.ipAddress && ipLockKey(getClientIp(req)) !== ipLockKey(attempt.ipAddress)) {
-    throw new HttpError(403, 'This test must be taken from the same network where it was started. If you believe this is an error, contact your instructor.');
   }
 }
 
