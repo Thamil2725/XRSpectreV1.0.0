@@ -195,18 +195,23 @@ test.describe('Edge cases: mentor students table', () => {
 });
 
 test.describe('Edge cases: instructions & exam UI', () => {
-  test('instructions page: sections, language rule, camera gate and agree-to-start', async ({ page }) => {
+  test('instructions page: flat list, question count, camera gate and agree-to-start', async ({ page }) => {
     const state = getState();
     await login(page, state.student2Email, state.password);
     await expect(page).toHaveURL(/\/student\/tests/);
     await page.goto(`/student/tests/${state.liveTestId}/instructions`);
 
-    await expect(page.getByRole('heading', { name: 'Time limit' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Questions' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Proctoring' })).toBeVisible();
-    await expect(page.getByText(/Only the language selected when you submit/)).toBeVisible();
-    await expect(page.getByText(/Reload is blocked/)).toBeVisible();
-    await expect(page.getByText(/unsaved work is lost/)).toBeVisible();
+    // No section headings: one flat bullet list with the test's own
+    // question count (2) and duration (20 + 20 min) filled in.
+    await expect(page.getByRole('heading', { name: 'Time limit' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Questions' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Proctoring' })).toHaveCount(0);
+    await expect(page.getByText(/The test has total 2 questions/)).toBeVisible();
+    await expect(page.getByText(/The Duration of this test is 40 minutes/)).toBeVisible();
+    await expect(page.getByText(/This is a Proctored test/)).toBeVisible();
+    await expect(page.getByText(/When a question time ends it auto submits whatever is there in the editor/)).toBeVisible();
+    await expect(page.getByText(/entire exam is submitted with whatever is there in every question editor/)).toBeVisible();
+    await expect(page.getByText(/Good Luck!/)).toBeVisible();
 
     // The seeded live test is proctored: camera + fullscreen checks show.
     await expect(page.getByRole('button', { name: /Allow camera/ })).toBeVisible();

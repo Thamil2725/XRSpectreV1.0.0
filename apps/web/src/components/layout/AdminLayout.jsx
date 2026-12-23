@@ -21,7 +21,7 @@ export default function AdminLayout() {
           <span className="alayout__logo"><BrandMark size={17} /></span>
           <div className="alayout__brand-text">
             <span>XRSpectre</span>
-            <span className="alayout__tagline">Deconstruct your code down to silicon</span>
+            <span className="alayout__tagline">a SSS product</span>
           </div>
         </div>
         <nav className="alayout__nav">

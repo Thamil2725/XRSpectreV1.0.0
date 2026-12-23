@@ -1,7 +1,12 @@
-/* ExamInstructions — pre-exam instruction page. */
+/* ExamInstructions: pre-exam instruction page.
+   Layout goal: a card sized to its content and centred on the page, with
+   the instructions on the left and the permission checks (camera,
+   fullscreen) in a sidebar on the right. Narrow screens stack the
+   sidebar below the instructions (see media queries at the bottom). */
 
 .exi {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--surface-page);
   color: var(--text-primary);
   display: flex;
@@ -16,12 +21,12 @@
   border-bottom: 1px solid var(--border-subtle);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
 }
 
 .exi__nav-inner {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  height: 52px;
+  width: 100%;
+  height: 48px;
   padding: 0 var(--space-5);
   display: flex;
   align-items: center;
@@ -65,70 +70,148 @@
 .exi__main {
   flex: 1;
   display: flex;
+  align-items: center;
   justify-content: center;
   padding: var(--space-6) var(--space-4);
 }
 
 .exi__card {
-  width: 100%;
-  max-width: 840px;
-  height: fit-content;
+  width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
   padding: var(--space-6);
 }
+/* With the permissions sidebar the card grows to fit both columns. */
+.exi__card:has(.exi__side) { width: min(1020px, 100%); }
 
-.exi__loading { padding: var(--space-6) 0; }
+.exi__body {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  width: 100%;
+}
+
+.exi__main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.exi__side {
+  width: 270px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: var(--space-5);
+}
+
+.exi__side-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-md);
+  color: var(--text-primary);
+}
+
+.exi__loading { margin: auto; }
 
 .exi__unavailable {
+  margin: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
 }
 
-.exi__header { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-4); }
+.exi__header { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3); flex-shrink: 0; }
 
-.exi__title { margin: 0; }
+.exi__title { margin: 0; font-size: 1.35rem; }
 
 .exi__meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: var(--space-2);
+  margin-top: 4px;
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 .exi__meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-.exi__notice { margin-top: var(--space-4); }
+.exi__notice { margin-top: var(--space-3); flex-shrink: 0; }
 
-/* Camera / fullscreen readiness checks */
+/* One numbered list in a single column, sized by its content. */
+.exi__items {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.exi__goodluck {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.exi__numbered-list {
+  width: 100%;
+  margin: 0;
+  padding-left: var(--space-6);
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+.exi__numbered-list li { margin-bottom: 10px; }
+.exi__numbered-list li::marker {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Permission checks stacked in the right sidebar. */
 .exi__checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
-  margin-bottom: var(--space-4);
 }
 
 .exi__check {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+}
+.exi__check .ds-btn { margin-left: auto; flex-shrink: 0; }
+.exi__side .exi__check {
+  flex-direction: column;
+  align-items: stretch;
+}
+.exi__side .exi__check .ds-btn {
+  margin-left: 0;
+  align-self: flex-start;
+}
+.exi__side .exi__check-head { width: 100%; }
+.exi__side .exi__check-status { margin-left: auto; }
+.exi__side .exi__cam-preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 150px;
 }
 
 .exi__check-head {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  width: 100%;
+  flex-shrink: 0;
 }
 .exi__check-title { font-weight: 600; font-size: var(--fs-sm); }
 .exi__check-status {
-  margin-left: auto;
   font-size: var(--fs-xs);
   color: var(--text-muted);
   text-transform: uppercase;
@@ -137,78 +220,62 @@
 .exi__check-status--ok { color: var(--success); }
 
 .exi__cam-preview {
-  width: 100%;
-  max-width: 240px;
-  aspect-ratio: 4 / 3;
+  width: 168px;
+  height: 94px;
   object-fit: cover;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   transform: scaleX(-1); /* mirror, like a selfie view */
+  flex-shrink: 0;
 }
 .exi__cam-preview--hidden { display: none; }
 
-.exi__check-error { margin: 0; font-size: var(--fs-xs); color: var(--danger); }
-
-@media (max-width: 760px) {
-  .exi__sections { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 640px) {
-  .exi__checks { grid-template-columns: 1fr; }
-}
-
-.exi__sections {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5) var(--space-6);
-  margin: var(--space-5) 0;
-}
-
-.exi__section-title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-2);
-  font-size: var(--fs-lg);
-  color: var(--text-primary);
-}
-.exi__section-title svg { color: var(--accent); flex-shrink: 0; }
-
-.exi__list {
-  margin: 0;
-  padding-left: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  color: var(--text-secondary);
-  font-size: var(--fs-sm);
-  line-height: 1.55;
-}
-
-/* Key warning callout (e.g. unsaved work lost when total time expires). */
-.exi__item--highlight {
-  background: var(--warning-soft);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-weight: 600;
-  padding: var(--space-2) var(--space-3);
-  margin-left: calc(-1 * var(--space-3));
-  list-style-position: inside;
-}
+.exi__check-error { flex-basis: 100%; margin: 0; font-size: var(--fs-xs); color: var(--danger); }
 
 /* .ds-check is inline-flex; the agreement needs its own full-width band. */
 .exi__agree {
   display: flex;
   width: 100%;
-  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
   background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   font-size: var(--fs-sm);
+  flex-shrink: 0;
 }
 
 .exi__footer {
   justify-content: space-between;
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Short laptop viewports (e.g. 720p): tighten everything a notch more so
+   header + instructions + checks + footer still fit without scrolling. */
+@media (max-height: 820px) {
+  .exi__card { padding: var(--space-3) var(--space-5); }
+  .exi__title { font-size: 1.2rem; }
+  .exi__numbered-list { font-size: 0.9rem; line-height: 1.5; }
+  .exi__numbered-list li { margin-bottom: 6px; }
+  .exi__cam-preview { width: 132px; height: 74px; }
+  .exi__checks { margin-bottom: var(--space-2); }
+  .exi__footer { margin-top: var(--space-2); }
+}
+
+/* Narrow screens: the permissions sidebar stacks below the instructions
+   and the page scrolls normally. */
+@media (max-width: 760px) {
+  .exi__main { align-items: flex-start; padding: var(--space-4); }
+  .exi__card { padding: var(--space-4); }
+  .exi__body { flex-direction: column; }
+  .exi__side {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    padding-left: 0;
+    padding-top: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .exi__side .exi__cam-preview { max-width: 280px; }
 }

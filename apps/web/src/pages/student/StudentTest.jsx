@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useParams, useBlocker } from 'react-router-dom';
-import { ShieldAlert, AlertTriangle, Send, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, Send, ChevronLeft, ChevronRight, ChevronsRight, CheckCircle2 } from 'lucide-react';
 import QuestionRail from '../../components/tests/QuestionRail';
 import TimerStrip from '../../components/tests/TimerStrip';
 import ProblemPanel from '../../components/tests/ProblemPanel';
@@ -80,6 +80,9 @@ export default function StudentTest() {
   const [webcamDragging, setWebcamDragging] = useState(false);
 
   const [split, setSplit] = useState(40);
+  // Collapse the question pane so the editor gets the full width; the
+  // toggle button on the divider (or its collapsed rail) brings it back.
+  const [problemCollapsed, setProblemCollapsed] = useState(false);
   const draggingSplit = useRef(false);
   const splitStartX = useRef(0);
   const splitStartPct = useRef(0);
@@ -931,11 +934,29 @@ export default function StudentTest() {
             setOutput(null);
           }}
         />
-        <div className="stest__problem" style={{ width: `${split}%` }}>
-          <ProblemPanel question={activeQuestion} />
-        </div>
-        <div className="stest__split-handle" onMouseDown={handleSplitStart}>
-          <div className="stest__split-bar" />
+        {!problemCollapsed && (
+          <div className="stest__problem" id="stest-problem" style={{ width: `${split}%` }}>
+            <ProblemPanel question={activeQuestion} onCollapse={() => setProblemCollapsed(true)} />
+          </div>
+        )}
+        <div
+          className={`stest__split-handle${problemCollapsed ? ' stest__split-handle--collapsed' : ''}`}
+          onMouseDown={problemCollapsed ? undefined : handleSplitStart}
+        >
+          {!problemCollapsed && <div className="stest__split-bar" />}
+          {problemCollapsed && (
+            <button
+              type="button"
+              className="stest__collapse-btn stest__collapse-btn--top"
+              onClick={() => setProblemCollapsed(false)}
+              aria-expanded={false}
+              aria-controls="stest-problem"
+              aria-label="Show question"
+              title="Show question"
+            >
+              <ChevronsRight size={14} />
+            </button>
+          )}
         </div>
         <div className="stest__editor">
           {isSubjective ? (

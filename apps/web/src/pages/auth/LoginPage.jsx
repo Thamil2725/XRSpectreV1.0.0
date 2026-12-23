@@ -40,7 +40,7 @@ export default function LoginPage() {
           <span className="auth__logo"><BrandMark size={18} /></span>
           <h1 className="auth__title">XRSpectre</h1>
         </div>
-        <p className="auth__tagline">Deconstruct your code down to silicon</p>
+        <p className="auth__tagline">a SSS product</p>
         <p className="auth__subtitle">Access your tests or your admin dashboard.</p>
 
         {error && <div className="auth__error" role="alert">{error}</div>}

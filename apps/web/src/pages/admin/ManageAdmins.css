@@ -119,8 +119,9 @@
 
 .madmins__lastseen,
 .madmins__date {
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 

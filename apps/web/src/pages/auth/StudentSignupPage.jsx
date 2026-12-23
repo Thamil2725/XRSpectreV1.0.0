@@ -72,14 +72,14 @@ export default function StudentSignupPage() {
   };
 
   return (
-    <div className="auth">
-      <form className="auth__card" onSubmit={handleSubmit}>
+    <div className="auth auth--signup">
+      <form className="auth__card auth__card--signup" onSubmit={handleSubmit}>
         <ThemeToggle className="auth__theme" />
         <div className="auth__brand">
           <span className="auth__logo"><BrandMark size={18} /></span>
           <h1 className="auth__title">XRSpectre</h1>
         </div>
-        <p className="auth__tagline">Deconstruct your code down to silicon</p>
+        <p className="auth__tagline">a SSS product</p>
         <p className="auth__subtitle">Create an account to take your assigned tests.</p>
 
         {error && <div className="auth__error" role="alert">{error}</div>}

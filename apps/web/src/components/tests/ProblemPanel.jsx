@@ -1,3 +1,4 @@
+import { ChevronsLeft } from 'lucide-react';
 import './ProblemPanel.css';
 
 const DIFFICULTY_CLASS = {
@@ -24,12 +25,25 @@ function renderStatement(text) {
   });
 }
 
-export default function ProblemPanel({ question }) {
+export default function ProblemPanel({ question, onCollapse }) {
   return (
     <div className="pp">
       <div className="pp__header">
         <div className="pp__title-row">
           <h1 className="pp__title">{question.title}</h1>
+          {onCollapse && (
+            <button
+              type="button"
+              className="pp__collapse-btn"
+              onClick={onCollapse}
+              aria-expanded={true}
+              aria-controls="stest-problem"
+              aria-label="Collapse question"
+              title="Collapse question"
+            >
+              <ChevronsLeft size={15} />
+            </button>
+          )}
         </div>
         <div className="pp__badges">
           <span className={`pp__badge ${DIFFICULTY_CLASS[question.difficulty] || ''}`}>

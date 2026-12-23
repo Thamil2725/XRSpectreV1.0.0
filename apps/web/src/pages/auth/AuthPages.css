@@ -3,13 +3,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-page) url('/circuit-bg.svg') center / cover no-repeat;
+  background: var(--surface-page);
   padding: 24px;
 }
 
-.auth--login {
+.auth--login,
+.auth--signup {
   background: var(--surface-page) url('/Background.svg') center / cover no-repeat;
 }
+
+/* Signup has six fields; compact sizing so the whole card fits a typical
+   laptop viewport without scrolling (login keeps the roomier spacing). */
+.auth--signup { padding: 16px; }
+.auth__card--signup { padding: var(--space-5) var(--space-6); }
+.auth__card--signup .auth__tagline { margin-bottom: 12px; }
+.auth__card--signup .auth__subtitle { margin-bottom: 14px; }
+.auth__card--signup .auth__label { margin-top: 10px; margin-bottom: 5px; }
+.auth__card--signup .auth__input,
+.auth__card--signup .cselect__btn.ds-select { min-height: 36px; }
+.auth__card--signup .auth__submit { margin-top: var(--space-4); min-height: 40px; }
+.auth__card--signup .auth__switch { margin-top: 12px; }
 
 .auth__card {
   position: relative;

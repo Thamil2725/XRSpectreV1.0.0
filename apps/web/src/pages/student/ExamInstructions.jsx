@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  ChevronLeft, Clock, ListChecks, ShieldAlert, MonitorX, Play, RotateCcw,
+  ChevronLeft, Clock, Play, RotateCcw,
   Camera, CameraOff, Maximize, Minimize,
 } from 'lucide-react';
 import { listAvailableTests } from '../../api/studentTests';
@@ -12,54 +12,29 @@ import './ExamInstructions.css';
 
 // ─────────────────────────────────────────────────────────────────────────
 // INSTRUCTIONS CONTENT
-// This is the single place to paste the final wording. Each section is
-// { icon, title, items } and renders as a heading with a bullet list.
+// This is the single place to paste the final wording. One flat bullet
+// list (no section headings) with the test's own question count and
+// duration filled in. The proctored line only applies to tests with
+// security enabled; other tests say proctoring is off instead.
 // ─────────────────────────────────────────────────────────────────────────
-const INSTRUCTION_SECTIONS = [
-  {
-    icon: Clock,
-    title: 'Time limit',
-    items: [
-      'Total time starts when you press "Start test" and cannot be paused. Remaining time is shown at the top.',
-      'Each question also has its own allowance, which runs only while that question is open. When it expires, that question auto-submits and locks.',
-      { text: 'When total time expires, your current answers auto-submit in the language currently selected — drafts in other languages are lost. Submit each question before moving on.', highlight: true },
-    ],
-  },
-  {
-    icon: ListChecks,
-    title: 'Questions',
-    items: [
-      'Move between questions with the numbered rail. Submitted or timed-out questions lock and cannot be edited.',
-      '"Run" checks your code against the sample tests any number of times — it does not submit. Press "Submit" to grade and lock the question.',
-      'Each language keeps its own draft. Only the language selected when you submit — or when time runs out — is graded, so switch back to your intended language before submitting.',
-      'Coding is marked on hidden tests (partial marks possible). Subjective answers are evaluated after the whole test is submitted.',
-    ],
-  },
-  {
-    icon: ShieldAlert,
-    title: 'Proctoring',
-    items: [
-      'Stay on this tab in fullscreen. Switching tabs or windows, leaving fullscreen, or navigating away counts as a warning — leaving also auto-submits your work.',
-      'Reload is blocked: F5 or Ctrl+R shows a warning, and reloading auto-submits your test. Never refresh or close the tab.',
-      'Reach the maximum warnings and the attempt is disqualified and submitted.',
-    ],
-  },
-  {
-    icon: MonitorX,
-    title: 'Before you begin',
-    items: [
-      'Use the same browser and network throughout, with phones, notes and other people away from your desk.',
-      'If something goes wrong, contact your instructor before continuing.',
-    ],
-  },
-];
+function buildInstructionItems(test, proctored) {
+  return [
+    ...(test.questionCount != null ? [`The test has total ${test.questionCount} questions`] : []),
+    ...(test.durationMinutes != null ? [`The Duration of this test is ${test.durationMinutes} minutes`] : []),
+    proctored
+      ? 'This is a Proctored test i.e. Screenshotting, Tab switching etc are restricted'
+      : 'Proctoring is off for this test: no tab, fullscreen, or camera checks.',
+    'When a question time ends it auto submits whatever is there in the editor',
+    'When the test time ends the entire exam is submitted with whatever is there in every question editor',
+  ];
+}
 
 // Only tests in these states can actually be entered.
 const ENTERABLE_STATUSES = new Set(['ACTIVE', 'REOPEN_ATTEMPT']);
 
 function formatWindow(start, end) {
   const opts = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
-  return `${new Date(start).toLocaleString(undefined, opts)} — ${new Date(end).toLocaleString(undefined, opts)}`;
+  return `${new Date(start).toLocaleString(undefined, opts)} to ${new Date(end).toLocaleString(undefined, opts)}`;
 }
 
 function formatDateTime(value) {
@@ -163,11 +138,7 @@ export default function ExamInstructions() {
   // Camera/fullscreen checks and proctoring wording only apply when the
   // test actually has security enabled.
   const proctored = test?.securityEnabled !== false;
-  const sections = proctored
-    ? INSTRUCTION_SECTIONS
-    : INSTRUCTION_SECTIONS.map((s) => (s.title === 'Proctoring'
-      ? { ...s, items: ['Proctoring checks (tab-switch warnings, fullscreen and camera) are disabled for this test.'] }
-      : s));
+  const instructionItems = test ? buildInstructionItems(test, proctored) : [];
   // An attempt row exists already → the student is coming back mid-test.
   const isResume = canEnter && !!test.attemptId && !test.submitted;
 
@@ -197,6 +168,8 @@ export default function ExamInstructions() {
             </div>
           ) : (
             <>
+              <div className="exi__body">
+                <div className="exi__main-col">
               <header className="exi__header">
                 <h1 className="exi__title ds-title">{test.title}</h1>
                 <div className="exi__meta">
@@ -204,9 +177,6 @@ export default function ExamInstructions() {
                     <Clock size={12} />
                     {formatWindow(test.reopenStartTime || test.startTime, test.reopenEndTime || test.endTime)}
                   </span>
-                  {test.durationMinutes != null && (
-                    <span className="exi__meta-duration">· {test.durationMinutes} min total</span>
-                  )}
                 </div>
               </header>
 
@@ -214,26 +184,19 @@ export default function ExamInstructions() {
                 <div className="exi__notice ds-alert ds-alert--info">{unavailableMessage(test)}</div>
               )}
 
-              <div className="exi__sections">
-                {sections.map(({ icon: Icon, title, items }) => (
-                  <section key={title} className="exi__section">
-                    <h2 className="exi__section-title"><Icon size={16} /> {title}</h2>
-                    <ul className="exi__list">
-                      {items.map((item) => {
-                        const text = typeof item === 'string' ? item : item.text;
-                        const highlighted = typeof item === 'object' && item.highlight;
-                        return (
-                          <li key={text} className={highlighted ? 'exi__item--highlight' : undefined}>
-                            {text}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-                ))}
+              <div className="exi__items">
+                <ol className="exi__numbered-list">
+                  {instructionItems.map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ol>
+                <p className="exi__goodluck">Good Luck!</p>
               </div>
 
+                </div>
               {canEnter && proctored && (
+                <aside className="exi__side">
+                  <h2 className="exi__side-title">Permissions</h2>
                 <div className="exi__checks">
                   <div className="exi__check">
                     <div className="exi__check-head">
@@ -277,7 +240,9 @@ export default function ExamInstructions() {
                     </button>
                   </div>
                 </div>
+                </aside>
               )}
+              </div>
 
               {canEnter && (
                 <label className="exi__agree ds-check">
@@ -286,7 +251,7 @@ export default function ExamInstructions() {
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
                   />
-                  I have read the instructions above and I am ready to begin.
+                  I have read and understood the instructions above.
                 </label>
               )}
 

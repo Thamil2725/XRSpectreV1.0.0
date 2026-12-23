@@ -21,7 +21,7 @@ export default function MentorLayout() {
           <span className="mlayout__logo"><BrandMark size={17} /></span>
           <div className="mlayout__brand-text">
             <span>XRSpectre</span>
-            <span className="mlayout__tagline">Deconstruct your code down to silicon</span>
+            <span className="mlayout__tagline">a SSS product</span>
           </div>
         </div>
         <nav className="mlayout__nav">

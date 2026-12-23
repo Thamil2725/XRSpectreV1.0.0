@@ -381,6 +381,11 @@ export const listAvailableTests = asyncHandler(async (req, res) => {
       reopenStartTime: attempt?.reopenStartTime ?? null,
       reopenEndTime: attempt?.reopenEndTime ?? null,
       durationMinutes: minutes > 0 ? minutes : null,
+      // Questions this student actually gets: pool attempts use their
+      // assigned questions, other pool tests the per-student selection.
+      questionCount: t.poolLinks.length > 0
+        ? (attempt?.attemptAssignments?.length || t.questionsPerStudent || 0)
+        : t.questions.length,
       securityEnabled: t.securityEnabled,
       status,
       submitted: !!attempt?.submittedAt,
