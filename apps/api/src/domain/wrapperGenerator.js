@@ -11,6 +11,12 @@ const TYPE_INFO = {
   'boolean[]':{ cpp: 'vector<bool>', java: 'boolean[]'},
   char:    { cpp: 'char',           java: 'char'    },
   'char[]':{ cpp: 'vector<char>',   java: 'char[]'  },
+  'int[][]': { cpp: 'vector<vector<int>>', java: 'int[][]' },
+  'long[][]': { cpp: 'vector<vector<long long>>', java: 'long[][]' },
+  'double[][]': { cpp: 'vector<vector<double>>', java: 'double[][]' },
+  'String[][]': { cpp: 'vector<vector<string>>', java: 'String[][]' },
+  'boolean[][]': { cpp: 'vector<vector<bool>>', java: 'boolean[][]' },
+  'char[][]': { cpp: 'vector<vector<char>>', java: 'char[][]' },
 };
 
 const CONV_FN = {
@@ -20,6 +26,8 @@ const CONV_FN = {
   String: 'toStr', 'String[]': 'toStrArr',
   boolean: 'toBool', 'boolean[]': 'toBoolArr',
   char: 'toChar', 'char[]': 'toCharArr',
+  'int[][]': 'toIntMatrix', 'long[][]': 'toLongMatrix', 'double[][]': 'toDoubleMatrix',
+  'String[][]': 'toStrMatrix', 'boolean[][]': 'toBoolMatrix', 'char[][]': 'toCharMatrix',
 };
 
 const C_TYPE_INFO = {
@@ -28,6 +36,8 @@ const C_TYPE_INFO = {
   String: 'char*', 'String[]': 'char**',
   boolean: 'int', 'boolean[]': 'int*',
   char: 'char', 'char[]': 'char*',
+  'int[][]': 'int**', 'long[][]': 'long**', 'double[][]': 'double**',
+  'String[][]': 'char***', 'boolean[][]': 'int**', 'char[][]': 'char**',
   void: 'void',
 };
 
@@ -38,6 +48,8 @@ const C_CONV_FN = {
   String: 'toStr', 'String[]': 'toStrArr',
   boolean: 'toBool', 'boolean[]': 'toBoolArr',
   char: 'toChar', 'char[]': 'toCharArr',
+  'int[][]': 'toIntMatrix', 'long[][]': 'toLongMatrix', 'double[][]': 'toDoubleMatrix',
+  'String[][]': 'toStrMatrix', 'boolean[][]': 'toBoolMatrix', 'char[][]': 'toCharMatrix',
 };
 
 const C_PRINT_FN = {
@@ -47,6 +59,8 @@ const C_PRINT_FN = {
   String: 'printJsonStr', 'String[]': 'printJsonStrArr',
   boolean: 'printJsonBool', 'boolean[]': 'printJsonBoolArr',
   char: 'printJsonChar', 'char[]': 'printJsonCharArr',
+  'int[][]': 'printJsonIntMatrix', 'long[][]': 'printJsonLongMatrix', 'double[][]': 'printJsonDoubleMatrix',
+  'String[][]': 'printJsonStrMatrix', 'boolean[][]': 'printJsonBoolMatrix', 'char[][]': 'printJsonCharMatrix',
 };
 
 const CPP_PREAMBLE = String.raw`
@@ -90,6 +104,18 @@ string toJson(const vector<double>& v) { string r = "["; for (int i = 0; i < (in
 string toJson(const vector<string>& v) { string r = "["; for (int i = 0; i < (int)v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
 string toJson(const vector<bool>& v) { string r = "["; for (int i = 0; i < (int)v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
 string toJson(const vector<char>& v) { string r = "["; for (int i = 0; i < (int)v.size(); i++) { if (i) r += ","; r += toJson(string(1, v[i])); } return r + "]"; }
+vector<vector<int>> toIntMatrix(const J& j) { vector<vector<int>> r; for (auto& x : j.av) r.push_back(toIntArr(x)); return r; }
+vector<vector<long long>> toLongMatrix(const J& j) { vector<vector<long long>> r; for (auto& x : j.av) r.push_back(toLongArr(x)); return r; }
+vector<vector<double>> toDoubleMatrix(const J& j) { vector<vector<double>> r; for (auto& x : j.av) r.push_back(toDoubleArr(x)); return r; }
+vector<vector<string>> toStrMatrix(const J& j) { vector<vector<string>> r; for (auto& x : j.av) r.push_back(toStrArr(x)); return r; }
+vector<vector<bool>> toBoolMatrix(const J& j) { vector<vector<bool>> r; for (auto& x : j.av) r.push_back(toBoolArr(x)); return r; }
+vector<vector<char>> toCharMatrix(const J& j) { vector<vector<char>> r; for (auto& x : j.av) r.push_back(toCharArr(x)); return r; }
+string toJson(const vector<vector<int>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
+string toJson(const vector<vector<long long>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
+string toJson(const vector<vector<double>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
+string toJson(const vector<vector<string>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
+string toJson(const vector<vector<bool>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
+string toJson(const vector<vector<char>>& v) { string r = "["; for (size_t i = 0; i < v.size(); i++) { if (i) r += ","; r += toJson(v[i]); } return r + "]"; }
 `;
 
 const JAVA_PREAMBLE = String.raw`
@@ -130,6 +156,18 @@ const JAVA_PREAMBLE = String.raw`
   static String toJson(String[] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
   static String toJson(boolean[] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(v[i]); } return b.append("]").toString(); }
   static String toJson(char[] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(String.valueOf(v[i]))); } return b.append("]").toString(); }
+  static int[][] toIntMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; int[][] r = new int[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toIntArr(l.get(i)); return r; }
+  static long[][] toLongMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; long[][] r = new long[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toLongArr(l.get(i)); return r; }
+  static double[][] toDoubleMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; double[][] r = new double[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toDoubleArr(l.get(i)); return r; }
+  static String[][] toStrMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; String[][] r = new String[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toStrArr(l.get(i)); return r; }
+  static boolean[][] toBoolMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; boolean[][] r = new boolean[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toBoolArr(l.get(i)); return r; }
+  static char[][] toCharMatrix(Object o) { java.util.List<?> l = (java.util.List<?>) o; char[][] r = new char[l.size()][]; for (int i = 0; i < l.size(); i++) r[i] = toCharArr(l.get(i)); return r; }
+  static String toJson(int[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
+  static String toJson(long[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
+  static String toJson(double[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
+  static String toJson(String[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
+  static String toJson(boolean[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
+  static String toJson(char[][] v) { StringBuilder b = new StringBuilder("["); for (int i = 0; i < v.length; i++) { if (i > 0) b.append(","); b.append(toJson(v[i])); } return b.append("]").toString(); }
 `;
 
 const C_PREAMBLE = String.raw`
@@ -167,6 +205,18 @@ void printJsonDoubleArr(const double* v,int l){printf("[");for(int i=0;i<l;i++){
 void printJsonStrArr(char*const* v,int l){printf("[");for(int i=0;i<l;i++){if(i)printf(",");printJsonStr(v[i]);}printf("]");}
 void printJsonBoolArr(const int* v,int l){printf("[");for(int i=0;i<l;i++){if(i)printf(",");printf(v[i]?"true":"false");}printf("]");}
 void printJsonCharArr(const char* v,int l){printf("[");for(int i=0;i<l;i++){if(i)printf(",");printf("\"%c\"",v[i]);}printf("]");}
+int** toIntMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; int** r=malloc(j.al*sizeof(int*)); for(int i=0;i<j.al;i++){int l=0; r[i]=toIntArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+long** toLongMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; long** r=malloc(j.al*sizeof(long*)); for(int i=0;i<j.al;i++){int l=0; r[i]=toLongArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+double** toDoubleMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; double** r=malloc(j.al*sizeof(double*)); for(int i=0;i<j.al;i++){int l=0; r[i]=toDoubleArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+char*** toStrMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; char*** r=malloc(j.al*sizeof(char**)); for(int i=0;i<j.al;i++){int l=0; r[i]=toStrArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+int** toBoolMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; int** r=malloc(j.al*sizeof(int*)); for(int i=0;i<j.al;i++){int l=0; r[i]=toBoolArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+char** toCharMatrix(J j,int* rows,int* cols){ if(j.t!=JA){*rows=0;*cols=0;return NULL;} *rows=j.al; char** r=malloc(j.al*sizeof(char*)); for(int i=0;i<j.al;i++){int l=0; r[i]=toCharArr(j.av[i],&l); if(i==0)*cols=l;} return r; }
+void printJsonIntMatrix(int** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonIntArr(v[i],cols);}printf("]");}
+void printJsonLongMatrix(long** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonLongArr(v[i],cols);}printf("]");}
+void printJsonDoubleMatrix(double** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonDoubleArr(v[i],cols);}printf("]");}
+void printJsonStrMatrix(char*** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonStrArr(v[i],cols);}printf("]");}
+void printJsonBoolMatrix(int** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonBoolArr(v[i],cols);}printf("]");}
+void printJsonCharMatrix(char** v,int rows,int cols){printf("[");for(int i=0;i<rows;i++){if(i)printf(",");printJsonCharArr(v[i],cols);}printf("]");}
 `;
 
 export function generateWrapper(functionSignature, language) {
@@ -191,7 +241,7 @@ ${callLines}
   if (language === 'python') {
     const callLines = returnType === 'void'
       ? `    ${name}(*__args)`
-      : `    __result = ${name}(*__args)\n    print(json.dumps(__result))`;
+      : `    __result = ${name}(*__args)\n    print(json.dumps(__result, separators=(',', ':')))`;
     return `
 import json, sys
 __stdin = sys.stdin.read().strip()
@@ -257,18 +307,28 @@ function javaWrapper(name, returnType, params) {
 }
 
 function cWrapper(name, returnType, params) {
+  // Classify by the logical type, not the C spelling: String is char*
+  // but is a scalar (no length out-param), while int[] is int* + len and
+  // int[][] is int** + rows/cols. The starter templates use the same
+  // convention (see templateGenerator paramsStr).
+  const isMatrix = (t) => t?.endsWith('[][]');
+  const isArray = (t) => t?.endsWith('[]') && !isMatrix(t);
+
   const argDecls = params.map((p, i) => {
     const type = C_TYPE_INFO[p.type] || 'int';
     const conv = C_CONV_FN[p.type] || 'toInt';
-    if (type.endsWith('*')) {
+    if (isMatrix(p.type)) {
+      return `  int arg${i}_rows; int arg${i}_cols;\n  ${type} arg${i} = ${conv}(args.av[${i}], &arg${i}_rows, &arg${i}_cols);`;
+    }
+    if (isArray(p.type)) {
       return `  int arg${i}_len;\n  ${type} arg${i} = ${conv}(args.av[${i}], &arg${i}_len);`;
     }
     return `  ${type} arg${i} = ${conv}(args.av[${i}]);`;
   }).join('\n');
 
   const argList = params.flatMap((p, i) => {
-    const type = C_TYPE_INFO[p.type] || 'int';
-    if (type.endsWith('*')) return [`arg${i}`, `arg${i}_len`];
+    if (isMatrix(p.type)) return [`arg${i}`, `arg${i}_rows`, `arg${i}_cols`];
+    if (isArray(p.type)) return [`arg${i}`, `arg${i}_len`];
     return [`arg${i}`];
   }).join(', ');
 
@@ -278,8 +338,11 @@ function cWrapper(name, returnType, params) {
   } else {
     const retType = C_TYPE_INFO[returnType] || 'int';
     const printFn = C_PRINT_FN[returnType] || 'printJsonInt';
-    if (retType.endsWith('*')) {
-      callLine = `  int result_len;\n  ${retType} result = ${name}(${argList});\n  ${printFn}(result, result_len);\n  free(result);`;
+    const withOut = (out) => (argList ? `${argList}, ${out}` : out);
+    if (isMatrix(returnType)) {
+      callLine = `  int result_rows = 0; int result_cols = 0;\n  ${retType} result = ${name}(${withOut('&result_rows, &result_cols')});\n  ${printFn}(result, result_rows, result_cols);`;
+    } else if (isArray(returnType)) {
+      callLine = `  int result_len = 0;\n  ${retType} result = ${name}(${withOut('&result_len')});\n  ${printFn}(result, result_len);\n  free(result);`;
     } else {
       callLine = `  ${retType} result = ${name}(${argList});\n  ${printFn}(result);`;
     }

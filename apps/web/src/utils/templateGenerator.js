@@ -5,6 +5,9 @@ const TYPE_MAP = {
     String: 'str', 'String[]': 'List[str]',
     boolean: 'bool', 'boolean[]': 'List[bool]',
     char: 'str', 'char[]': 'List[str]',
+    'int[][]': 'List[List[int]]', 'long[][]': 'List[List[int]]',
+    'double[][]': 'List[List[float]]', 'String[][]': 'List[List[str]]',
+    'boolean[][]': 'List[List[bool]]', 'char[][]': 'List[List[str]]',
     void: 'None',
   },
   javascript: {
@@ -13,6 +16,9 @@ const TYPE_MAP = {
     String: 'string', 'String[]': 'string[]',
     boolean: 'boolean', 'boolean[]': 'boolean[]',
     char: 'string', 'char[]': 'string[]',
+    'int[][]': 'number[][]', 'long[][]': 'number[][]',
+    'double[][]': 'number[][]', 'String[][]': 'string[][]',
+    'boolean[][]': 'boolean[][]', 'char[][]': 'string[][]',
     void: 'void',
   },
   java: {
@@ -21,6 +27,9 @@ const TYPE_MAP = {
     String: 'String', 'String[]': 'String[]',
     boolean: 'boolean', 'boolean[]': 'boolean[]',
     char: 'char', 'char[]': 'char[]',
+    'int[][]': 'int[][]', 'long[][]': 'long[][]',
+    'double[][]': 'double[][]', 'String[][]': 'String[][]',
+    'boolean[][]': 'boolean[][]', 'char[][]': 'char[][]',
     void: 'void',
   },
   cpp: {
@@ -29,6 +38,9 @@ const TYPE_MAP = {
     String: 'string', 'String[]': 'vector<string>',
     boolean: 'bool', 'boolean[]': 'vector<bool>',
     char: 'char', 'char[]': 'vector<char>',
+    'int[][]': 'vector<vector<int>>', 'long[][]': 'vector<vector<long long>>',
+    'double[][]': 'vector<vector<double>>', 'String[][]': 'vector<vector<string>>',
+    'boolean[][]': 'vector<vector<bool>>', 'char[][]': 'vector<vector<char>>',
     void: 'void',
   },
   c: {
@@ -37,12 +49,14 @@ const TYPE_MAP = {
     String: 'char*', 'String[]': 'char**',
     boolean: 'int', 'boolean[]': 'int*',
     char: 'char', 'char[]': 'char*',
+    'int[][]': 'int**', 'long[][]': 'long**', 'double[][]': 'double**',
+    'String[][]': 'char***', 'boolean[][]': 'int**', 'char[][]': 'char**',
     void: 'void',
   },
 };
 
-export const RETURN_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]', 'void'];
-export const PARAM_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]'];
+export const RETURN_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]', 'int[][]', 'long[][]', 'double[][]', 'String[][]', 'boolean[][]', 'char[][]', 'void'];
+export const PARAM_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]', 'int[][]', 'long[][]', 'double[][]', 'String[][]', 'boolean[][]', 'char[][]'];
 
 const IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -71,9 +85,15 @@ function paramsStr(params, lang) {
     return mapped.join(', ');
   }
   if (lang === 'c') {
+    // Classify by logical type: String is char* but scalar (no length),
+    // arrays take a _len, matrices take _rows/_cols. Must match the
+    // calling convention in the server's wrapperGenerator.cWrapper.
     const mapped = params.map((p) => {
       const type = mapType(p.type, 'c');
-      if (type.endsWith('*')) {
+      if (p.type?.endsWith('[][]')) {
+        return `${type} ${p.name}, int ${p.name}_rows, int ${p.name}_cols`;
+      }
+      if (p.type?.endsWith('[]')) {
         return `${type} ${p.name}, int ${p.name}_len`;
       }
       return `${type} ${p.name}`;
@@ -98,6 +118,12 @@ export function generateTemplates(signature) {
   const { returnType = 'void', name, params = [] } = signature;
   const p = (lang) => paramsStr(params, lang);
   const r = (lang) => returnStr(returnType, lang);
+  // C array/matrix returns report their size through trailing out-params
+  // (the wrapper must match: see server wrapperGenerator.cWrapper).
+  const cOut = returnType?.endsWith('[][]')
+    ? 'int* out_rows, int* out_cols'
+    : returnType?.endsWith('[]') ? 'int* out_len' : '';
+  const cParams = p('c') && cOut ? `${p('c')}, ${cOut}` : p('c') || cOut;
 
   const templates = {};
 
@@ -125,7 +151,7 @@ ${mapType(returnType, 'cpp')} ${name}(${p('cpp')}) {
 #include <stdlib.h>
 #include <string.h>
 
-${mapType(returnType, 'c')} ${name}(${p('c')}) {
+${mapType(returnType, 'c')} ${name}(${cParams}) {
     // write your code below
 }`;
 

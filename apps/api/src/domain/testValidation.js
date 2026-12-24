@@ -10,7 +10,7 @@ const isoDatetime = z.string().refine((val) => !Number.isNaN(new Date(val).getTi
 export const DIFFICULTIES = ['EASY', 'MEDIUM', 'HARD'];
 export const QUESTION_TYPES = ['CODING', 'SUBJECTIVE'];
 export const LANGUAGES = ['javascript', 'python', 'cpp', 'java', 'c'];
-const PARAM_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]'];
+const PARAM_TYPES = ['int', 'int[]', 'long', 'long[]', 'double', 'double[]', 'String', 'String[]', 'boolean', 'boolean[]', 'char', 'char[]', 'int[][]', 'long[][]', 'double[][]', 'String[][]', 'boolean[][]', 'char[][]'];
 const RETURN_TYPES = [...PARAM_TYPES, 'void'];
 
 const CODE_LIMIT = 100_000; // 100 KB

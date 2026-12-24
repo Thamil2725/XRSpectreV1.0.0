@@ -212,21 +212,50 @@ function prepareTestCases(question, testCases) {
   // Coerce one already-parsed JSON value to its parameter type. Legacy
   // stored inputs may hold numbers as strings (an old form bug stored
   // array items uncoerced), which numeric wrappers would read as 0.
-  const normalizeValue = (val, p) => {
+  const normalizeValue = (val, type) => {
     if (val === null || val === undefined) return null;
-    if (p.type?.endsWith('[]')) {
-      const items = Array.isArray(val) ? val : [val];
-      return items.map((item) => coerceScalar(String(item), p.type.slice(0, -2)));
+    if (type?.endsWith('[][]')) {
+      const rows = Array.isArray(val) ? val : [val];
+      return rows.map((row) => normalizeValue(row, type.slice(0, -2)));
     }
-    return p.type === 'String' ? String(val) : coerceScalar(String(val), p.type);
+    if (type?.endsWith('[]')) {
+      const items = Array.isArray(val) ? val : [val];
+      return items.map((item) => coerceScalar(String(item), type.slice(0, -2)));
+    }
+    return type === 'String' ? String(val) : coerceScalar(String(val), type);
   };
+
+  // Legacy array values may be written with brackets (`[1,2,3]` on its
+  // own line or as the trailing tokens of a single-line input); strip a
+  // surrounding pair before splitting so `[1` / `3]` never reach Number().
+  const parseArrayValue = (v, elemType) => {
+    const inner = v.trim().replace(/^\[/, '').replace(/\]$/, '');
+    return inner.split(/[\s,]+/).filter(Boolean).map((item) => coerceScalar(item, elemType));
+  };
+
+  // Legacy matrix values write rows separated by semicolons: `1 2;3 4`.
+  const parseMatrixValue = (v, elemType) =>
+    v.split(';').map((row) => parseArrayValue(row, elemType));
 
   return testCases.map((tc) => {
     const raw = tc.input ?? '';
     try {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return { ...tc, input: JSON.stringify(params.map((p, i) => normalizeValue(parsed[i], p))) };
+        let argValues = parsed;
+        // A single-parameter case may be written as the bare value
+        // (`[5,2,9]` for int[], `[[1,2],[3,4]]` for int[][]) instead of
+        // wrapped in the arguments array (`[[5,2,9]]`, `[[[1,2],[3,4]]]`).
+        // Tell them apart by nesting depth so both forms grade correctly.
+        if (params.length === 1) {
+          const t = params[0].type;
+          if (t?.endsWith('[][]') && parsed.length && Array.isArray(parsed[0]) && !Array.isArray(parsed[0][0])) {
+            argValues = [parsed];
+          } else if (t?.endsWith('[]') && !t.endsWith('[][]') && parsed.length !== 1 && parsed.every((x) => !Array.isArray(x))) {
+            argValues = [parsed];
+          }
+        }
+        return { ...tc, input: JSON.stringify(params.map((p, i) => normalizeValue(argValues[i], p.type))) };
       }
     } catch { /* legacy format — convert below */ }
 
@@ -251,8 +280,11 @@ function prepareTestCases(question, testCases) {
     const parsed = params.map((p, i) => {
       const v = (values[i] ?? '').trim();
       if (v === '') return null;
+      if (p.type?.endsWith('[][]')) {
+        return parseMatrixValue(v, p.type.slice(0, -4));
+      }
       if (p.type?.endsWith('[]')) {
-        return v.split(/[\s,]+/).filter(Boolean).map((item) => coerceScalar(item, p.type.slice(0, -2)));
+        return parseArrayValue(v, p.type.slice(0, -2));
       }
       return coerceScalar(v, p.type);
     });
@@ -598,9 +630,15 @@ export const runCode = asyncHandler(async (req, res) => {
   const memoryLimitMB = question.memoryLimitMB ?? 256;
   const preparedCode = prepareCode(data.code, question, data.language);
 
-  if (data.customInput !== undefined && data.customInput !== '') {
+  if (data.customInput !== undefined) {
+    // Normalize function-question inputs exactly like sample/grading
+    // test cases (JSON args, stringified numbers, or legacy lines), so
+    // custom input works in whatever format the student typed. An
+    // explicitly empty custom input still runs once with empty stdin
+    // instead of silently falling back to the sample tests.
+    const stdin = prepareTestCases(question, [{ input: data.customInput, output: '' }])[0].input;
     const result = await executionService.executeCode({
-      languageId: data.language, code: preparedCode, stdin: data.customInput, timeLimitSecs, memoryLimitMB,
+      languageId: data.language, code: preparedCode, stdin, timeLimitSecs, memoryLimitMB,
     });
     return res.json({ mode: 'custom', stdout: result.stdout, stderr: result.stderr, timedOut: result.timedOut });
   }

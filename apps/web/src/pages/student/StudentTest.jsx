@@ -988,6 +988,7 @@ export default function StudentTest() {
             </div>
           ) : (
             <EditorPanel
+              key={activeQuestion.id}
               code={code}
               onCodeChange={handleCodeChange}
               language={language}

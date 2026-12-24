@@ -21,6 +21,9 @@ function parseInputToParamValues(inputStr, params) {
     return params.map((p, i) => {
       const val = parsed[i];
       if (val === undefined || val === null) return '';
+      if (p.type?.endsWith('[][]') && Array.isArray(val)) {
+        return val.map((row) => (Array.isArray(row) ? row.join(' ') : String(row))).join('; ');
+      }
       if (isArrayType(p.type)) {
         if (Array.isArray(val)) return val.join(' ');
         return String(val);
@@ -41,6 +44,12 @@ function combineParamValuesToInput(values, params) {
   const parsed = params.map((p, i) => {
     const raw = (values[i] ?? '').trim();
     if (raw === '') return null;
+    if (p.type?.endsWith('[][]')) {
+      return raw.split(';').map((row) => {
+        const inner = row.trim().replace(/^\[/, '').replace(/\]$/, '');
+        return inner.split(/[\s,]+/).filter(Boolean).map((item) => coerceScalar(item, p.type.slice(0, -4)));
+      });
+    }
     if (isArrayType(p.type)) {
       const items = raw.split(/[\s,]+/).filter(Boolean);
       return items.map((item) => coerceScalar(item, p.type.slice(0, -2)));
@@ -320,7 +329,7 @@ export default function QuestionFormFields({
                           <span className="aqm__testrow-param-label">{p.name || `arg${pi}`}: {p.type}</span>
                           <input
                             className="aqm__input ds-input aqm__input--mono aqm__input--param-val"
-                            placeholder={isArrayType(p.type) ? `e.g. ${p.type === 'String[]' ? 'a b c' : '1 2 3'}` : `e.g. ${p.type === 'String' ? '"hello"' : p.type === 'boolean' ? 'true' : '42'}`}
+                            placeholder={p.type?.endsWith('[][]') ? `e.g. ${p.type === 'String[][]' ? 'a b; c d' : '1 2; 3 4'}` : isArrayType(p.type) ? `e.g. ${p.type === 'String[]' ? 'a b c' : '1 2 3'}` : `e.g. ${p.type === 'String' ? '"hello"' : p.type === 'boolean' ? 'true' : '42'}`}
                             value={paramValues[pi] ?? ''}
                             onChange={(e) => {
                               const next = [...paramValues];

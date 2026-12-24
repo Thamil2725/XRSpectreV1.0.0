@@ -19,40 +19,6 @@ const LANG_EXTENSIONS = {
   java: [java(), lintGutter()],
 };
 
-function isArrayType(type) {
-  return type?.endsWith('[]');
-}
-
-function combineCustomInput(raw, params) {
-  const lines = raw.split('\n');
-  const parsed = params.map((p, i) => {
-    const line = (lines[i] ?? '').trim();
-    if (line === '') return null;
-    if (isArrayType(p.type)) {
-      return line.split(/[\s,]+/).filter(Boolean).map((item) => coerceCustom(item, p.type));
-    }
-    return coerceCustom(line, p.type);
-  });
-  return JSON.stringify(parsed);
-}
-
-function coerceCustom(raw, type) {
-  switch (type) {
-    case 'int':
-    case 'long':
-    case 'double':
-      return Number(raw);
-    case 'boolean':
-      return raw === 'true';
-    case 'String':
-      return raw;
-    case 'char':
-      return raw.charAt(0);
-    default:
-      return raw;
-  }
-}
-
 function CustomSelect({ value, options, onChange, icon: Icon, disabled }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -157,15 +123,11 @@ export default function EditorPanel({
     };
   }, []);
 
-  const hasParams = functionSignature?.name && functionSignature?.params?.length > 0;
-
+  // Send the input exactly as typed (sample-test format or one value
+  // per line); the server normalizes it for function questions with the
+  // same logic it uses for sample/grading test cases.
   const handleRunCustomClick = () => {
-    if (hasParams) {
-      const combined = combineCustomInput(customInput, functionSignature.params);
-      onRunCustom?.(combined);
-    } else {
-      onRunCustom?.(customInput);
-    }
+    onRunCustom?.(customInput);
   };
 
   const testResults = output?.type === 'test-results' ? output.results : null;
@@ -260,7 +222,7 @@ export default function EditorPanel({
                 className="ep__textarea"
                 placeholder={
                   functionSignature?.name && functionSignature?.params?.length > 0
-                    ? 'One value per line:\nint: 42\nint[]: 2 7 11 15\nString: hello\nString[]: a b c\nboolean: true'
+                    ? 'Same format as the sample tests, or one value per line:\nint: 42\nint[]: 2 7 11 15\nString: hello\nString[]: a b c\nint[][]: 1 2; 3 4\nboolean: true'
                     : 'Enter custom input...'
                 }
                 value={customInput}
