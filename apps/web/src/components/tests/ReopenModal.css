@@ -21,9 +21,16 @@
   margin-bottom: 0;
 }
 .rmodal__close.ds-modal-close:hover { background: var(--surface-3); color: var(--text-primary); }
-.rmodal__subtitle.ds-subtitle { color: var(--text-secondary); }
-.rmodal__loading.ds-hint { margin: var(--space-5) 0 0; }
-.rmodal__error.ds-alert--danger { margin: var(--space-5) 0 0; }
+/* The subtitle/loading/error lines are direct children of the modal,
+   which has no padding of its own (header/body/footer carry it), so they
+   need the same inset or they hug the edge, misaligned with the fields. */
+.rmodal__subtitle.ds-subtitle {
+  color: var(--text-secondary);
+  margin: 0;
+  padding: var(--space-3) var(--space-5) 0;
+}
+.rmodal__loading.ds-hint { margin: var(--space-5); }
+.rmodal__error.ds-alert--danger { margin: var(--space-5); }
 
 .rmodal__body.ds-modal-body {
   padding: var(--space-5);

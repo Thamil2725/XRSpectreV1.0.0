@@ -26,7 +26,9 @@
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.tp__btn--empty { color: var(--text-muted); }
+/* Empty placeholder in the same faint tone as the date picker's
+   (the two-class selector is needed to beat .tp__btn.ds-select above). */
+.tp__btn.ds-select.tp__btn--empty { color: var(--text-faint); }
 .tp__clock { color: var(--text-muted); flex-shrink: 0; }
 .tp__btn > span {
   flex: 1;
